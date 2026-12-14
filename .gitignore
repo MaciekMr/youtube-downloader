@@ -1,0 +1,14 @@
+build/
+build-cli/
+cmake-build-*/
+out/
+downloads/
+.research/
+.vscode/
+*.exe
+*.obj
+*.dll
+*.lib
+*.pdb
+*.ilk
+NUL.obj
