@@ -1,6 +1,5 @@
 #pragma once
 
-#include <functional>
 #include <map>
 #include <string>
 
@@ -12,12 +11,14 @@ std::string decode(const std::string& input);
 // "a=1&b=x%20y" -> {{"a","1"},{"b","x y"}} (keys and values are decoded once).
 std::map<std::string, std::string> parse_query(const std::string& query);
 
-// Builds the stream URL from a `signatureCipher` / `cipher` field.
+// Parts of a `signatureCipher` / `cipher` field.
+struct Cipher {
+    std::string url;
+    std::string signature;        // "s" - encrypted, must be solved with the player script
+    std::string signature_param;  // "sp" - name of the query parameter for the solved signature
+};
+
 // Throws std::runtime_error when the cipher carries no `url` parameter.
-// When `decipher` is set it turns the `s` parameter into a usable signature;
-// otherwise the raw value is appended as-is.
-std::string stream_url_from_cipher(
-    const std::string& cipher,
-    const std::function<std::string(const std::string&)>& decipher = {});
+Cipher parse_cipher(const std::string& cipher);
 
 } // namespace ytdl::url

@@ -1,11 +1,16 @@
 // Offline unit tests for the pieces of the "direct" mode (no network needed).
 #include "AudioFormatSelector.hpp"
+#include "ChallengeSolver.hpp"
+#include "PlayerJsLocator.hpp"
 #include "PlayerResponseParser.hpp"
+#include "StreamUrlResolver.hpp"
 #include "UrlUtils.hpp"
 #include "http/HttpClient.hpp"
+#include "js/JsEngine.hpp"
 #include "util/Shell.hpp"
 #include "util/Text.hpp"
 
+#include <chrono>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -42,27 +47,19 @@ void test_url_utils() {
     CHECK(params.at("x") == "a&b");
     CHECK(params.at("empty").empty());
 
-    // The embedded stream URL keeps its own '&' separated parameters.
-    CHECK(ytdl::url::stream_url_from_cipher(
-              "s=SIG&sp=sig&url=https%3A%2F%2Fexample.com%2Fv%3Fa%3D1%26b%3D2")
-          == "https://example.com/v?a=1&b=2&sig=SIG");
-    CHECK(ytdl::url::stream_url_from_cipher("url=https%3A%2F%2Fexample.com%2Fv") == "https://example.com/v");
-    CHECK(throws([] { ytdl::url::stream_url_from_cipher("s=only"); }));
+    // The embedded stream URL keeps its own '&' separated parameters, the
+    // signature stays encrypted (it is solved later with the player script).
+    const auto cipher = ytdl::url::parse_cipher(
+        "s=SIG&sp=sig&url=https%3A%2F%2Fexample.com%2Fv%3Fa%3D1%26b%3D2");
+    CHECK(cipher.url == "https://example.com/v?a=1&b=2");
+    CHECK(cipher.signature == "SIG");
+    CHECK(cipher.signature_param == "sig");
 
-    // A decipher callback transforms the signature; throwing decipher falls back to raw.
-    CHECK(ytdl::url::stream_url_from_cipher(
-              "s=SIG&url=https%3A%2F%2Fexample.com%2Fv",
-              [](const std::string& sig) { return sig + "_D"; })
-          == "https://example.com/v?sig=SIG_D");
-    CHECK(ytdl::url::stream_url_from_cipher(
-              "s=SIG&url=https%3A%2F%2Fexample.com%2Fv",
-              [](const std::string&) -> std::string { throw std::runtime_error("boom"); })
-          == "https://example.com/v?sig=SIG");
-    // `sp` (signature parameter) is not passed through the decipher.
-    CHECK(ytdl::url::stream_url_from_cipher(
-              "sp=sig&s=SIG&url=https%3A%2F%2Fexample.com%2Fv",
-              [](const std::string& sig) { return sig + "_D"; })
-          == "https://example.com/v?sig=SIG");
+    const auto plain = ytdl::url::parse_cipher("url=https%3A%2F%2Fexample.com%2Fv");
+    CHECK(plain.url == "https://example.com/v");
+    CHECK(plain.signature.empty());
+    CHECK(plain.signature_param == "signature");
+    CHECK(throws([] { ytdl::url::parse_cipher("s=only"); }));
 }
 
 void test_json_extraction() {
@@ -100,21 +97,141 @@ void test_format_selection() {
     CHECK(best.bitrate == 130000);
     CHECK(best.ext == "m4a");
 
+    // signatureCipher: the URL comes out clean, the signature stays separate
+    const auto ciphered = ytdl::AudioFormatSelector::select_best(
+        R"({"streamingData":{"adaptiveFormats":[{"itag":251,"mimeType":"audio/webm","bitrate":1,)"
+        R"("signatureCipher":"s=ABC&sp=sig&url=https%3A%2F%2Fa.example%2Fv%3Fn%3Dxyz"}]}})");
+    CHECK(ciphered.url == "https://a.example/v?n=xyz");
+    CHECK(ciphered.signature == "ABC");
+    CHECK(ciphered.signatureParam == "sig");
+
     // SABR-only response: formats exist but none carries a URL.
     CHECK(throws([] {
         ytdl::AudioFormatSelector::select_best(
             R"({"streamingData":{"adaptiveFormats":[{"itag":1,"mimeType":"audio/webm","bitrate":1}]}})");
     }));
     CHECK(throws([] { ytdl::AudioFormatSelector::select_best("{}"); }));
+}
 
-    // Cipher-only format with a decipher callback resolves through it.
-    const std::string cipher_player = R"({"streamingData":{"adaptiveFormats":[
-        {"itag":251,"mimeType":"audio/webm","bitrate":50000,"signatureCipher":
-            "s=SIG&sp=sig&url=https%3A%2F%2Fexample.com%2Fc"}
-    ]}})";
-    const auto deciphered = ytdl::AudioFormatSelector::select_best(
-        cipher_player, [](const std::string& sig) { return sig + "_D"; });
-    CHECK(deciphered.url == "https://example.com/c?sig=SIG_D");
+void test_player_js_locator() {
+    using ytdl::PlayerJsLocator;
+    const std::string html =
+        R"(<script>ytcfg.set({"VISITOR_DATA":"CgtWaXNpdG9y","other":1});)"
+        R"(var x={"jsUrl":"\/s\/player\/abcdef12\/player_ias.vflset\/en_US\/base.js"};</script>)";
+    CHECK(PlayerJsLocator::find_player_path(html) == "/s/player/abcdef12/player_ias.vflset/en_US/base.js");
+    CHECK(PlayerJsLocator::extract_visitor_data(html) == "CgtWaXNpdG9y");
+    CHECK(PlayerJsLocator::find_player_path("<html></html>").empty());
+
+    // ytcfg strings are JS-escaped: \x3d, \u003d, \/ and \" must be decoded
+    CHECK(PlayerJsLocator::extract_visitor_data(R"({"VISITOR_DATA":"CgtB\x3d\x3d"})") == "CgtB==");
+    CHECK(PlayerJsLocator::extract_visitor_data(R"({"VISITOR_DATA":"a\u003db\/c"})") == "a=b/c");
+    CHECK(PlayerJsLocator::extract_visitor_data(R"({"visitorData":"fallback"})") == "fallback");
+    CHECK(PlayerJsLocator::extract_visitor_data("<html></html>").empty());
+    CHECK(PlayerJsLocator::find_player_path(R"({"jsUrl":"/not/a/player.js"})").empty());
+
+    CHECK(PlayerJsLocator::tv_player_path("/s/player/abcdef12/player_ias.vflset/en_US/base.js")
+          == "/s/player/abcdef12/player_ias_tcl.vflset/en_US/base.js");
+    CHECK(PlayerJsLocator::tv_player_path("/s/player/75013312/player_ias.vflset/en_US/base.js")
+          == "/s/player/75013312/tv-player-ias-tcl.vflset/tv-player-ias-tcl.js");
+    CHECK(PlayerJsLocator::tv_player_path("/nothing").empty());
+
+    CHECK(PlayerJsLocator::extract_signature_timestamp("a={signatureTimestamp:20512,b:1}") == "20512");
+    CHECK(PlayerJsLocator::extract_signature_timestamp("x={sts : 750133120012}") .empty());   // too long
+    CHECK(PlayerJsLocator::extract_signature_timestamp("var ssts=12345; q={sts:20999}") == "20999");
+    CHECK(PlayerJsLocator::extract_signature_timestamp("nothing here").empty());
+}
+
+void test_stream_url_resolver() {
+    using ytdl::StreamUrlResolver;
+
+    ytdl::AudioFormat plain;
+    plain.url = "https://v.example/videoplayback?itag=251&n=abc_DEF&c=TVHTML5";
+    CHECK(StreamUrlResolver::n_parameter(plain.url) == "abc_DEF");
+    CHECK(StreamUrlResolver::n_parameter("https://v.example/videoplayback?itag=251").empty());
+    CHECK(StreamUrlResolver::n_parameter("https://v.example/videoplayback?xn=1&itag=251").empty());
+
+    auto request = StreamUrlResolver::challenges_for(plain);
+    CHECK(request.n.size() == 1 && request.n[0] == "abc_DEF");
+    CHECK(request.sig.empty());
+
+    ytdl::SolverResult solved;
+    solved.n["abc_DEF"] = "new value/1";
+    CHECK(StreamUrlResolver::apply(plain, solved) == "https://v.example/videoplayback?itag=251&n=new%20value%2F1&c=TVHTML5");
+    CHECK(throws([&] { StreamUrlResolver::apply(plain, ytdl::SolverResult{}); }));
+
+    // nothing to solve
+    ytdl::AudioFormat clean;
+    clean.url = "https://v.example/videoplayback?itag=251";
+    CHECK(StreamUrlResolver::challenges_for(clean).empty());
+
+    // signature: the solver output is the permutation, applied to the real signature
+    ytdl::AudioFormat ciphered;
+    ciphered.url = "https://v.example/videoplayback?itag=251";
+    ciphered.signature = "abcde";
+    ciphered.signatureParam = "sig";
+    request = StreamUrlResolver::challenges_for(ciphered);
+    CHECK(request.sig.size() == 1);
+    CHECK(request.sig[0] == std::string("\x00\x01\x02\x03\x04", 5));
+
+    ytdl::SolverResult permuted;
+    permuted.sig[request.sig[0]] = std::string("\x04\x02\x00\x01\x03", 5);   // "ecabd"
+    CHECK(StreamUrlResolver::apply(ciphered, permuted) == "https://v.example/videoplayback?itag=251&sig=ecabd");
+    CHECK(throws([&] { StreamUrlResolver::apply(ciphered, ytdl::SolverResult{}); }));
+
+    // a shorter permutation is valid (positions may be dropped)...
+    ytdl::SolverResult shorter;
+    shorter.sig[request.sig[0]] = std::string("\x04\x00", 2);
+    CHECK(StreamUrlResolver::apply(ciphered, shorter) == "https://v.example/videoplayback?itag=251&sig=ea");
+
+    // ...but it must not point outside the signature
+    ytdl::SolverResult out_of_range;
+    out_of_range.sig[request.sig[0]] = std::string("\x00\x09", 2);
+    CHECK(throws([&] { StreamUrlResolver::apply(ciphered, out_of_range); }));
+}
+
+void test_js_engine() {
+    ytdl::js::JsEngine engine;
+    CHECK(engine.eval("1 + 2") == "3");
+    CHECK(engine.eval("var counter = 40; counter + 2") == "42");
+    CHECK(engine.eval("counter") == "40");          // the global scope is shared between evals
+
+    engine.set_global_string("input", "h\xC3\xA9llo");   // UTF-8 "héllo"
+    CHECK(engine.eval("input.length") == "5");
+    CHECK(engine.eval("JSON.stringify({a: [1, 2]})") == "{\"a\":[1,2]}");
+
+    CHECK(throws([&] { engine.eval("throw new Error('boom')"); }));
+    CHECK(throws([&] { engine.eval("this is not javascript"); }));
+
+    bool timed_out = false;
+    try {
+        ytdl::js::JsEngine slow;
+        slow.set_time_limit(std::chrono::milliseconds(200));
+        slow.eval("for (;;) {}");
+    } catch (const std::exception& e) {
+        timed_out = std::string(e.what()).find("limit czasu") != std::string::npos;
+    }
+    CHECK(timed_out);
+}
+
+void test_challenge_solver() {
+    // The solver scripts must load and run inside QuickJS. A script that is not a
+    // YouTube player has no n / sig functions, which the solver reports as an error.
+    ytdl::ChallengeSolver solver;
+    ytdl::SolverRequest request;
+    request.n.push_back("abc");
+
+    std::string message;
+    CHECK(throws([&] { solver.solve("var unrelated = 1;", request); }));
+    try {
+        solver.solve("var unrelated = 1;", request);
+    } catch (const std::exception& e) {
+        message = e.what();
+    }
+    std::cerr << "solver error on a non-player script: " << message.substr(0, 200) << "\n";
+    CHECK(message.find("Solver JS") != std::string::npos);
+    CHECK(message.find("is not defined") == std::string::npos);   // i.e. lib/core loaded fine
+
+    CHECK(solver.solve("var unrelated = 1;", ytdl::SolverRequest{}).n.empty());   // nothing requested
 }
 
 void test_text_utils() {
@@ -156,6 +273,10 @@ int main() {
     test_json_extraction();
     test_video_info();
     test_format_selection();
+    test_player_js_locator();
+    test_stream_url_resolver();
+    test_js_engine();
+    test_challenge_solver();
     test_text_utils();
     test_split_absolute_url();
 

@@ -1,4 +1,5 @@
 #include "Downloader.hpp"
+#include "yt-dlp/SolverSelfTest.hpp"
 #include "yt-dlp/YtDl.hpp"
 
 #include <filesystem>
@@ -11,6 +12,7 @@ void print_usage(const char* program) {
               << " --url <URL> [--format mp3|m4a|aac|opus|flac|wav]"
                  " [--bitrate 192k] [--output <folder>] [--mode local|invidious|direct]"
                  " [--yt-dlp <path>] [--ffmpeg <path>] [--instance <URL>]\n"
+              << "Samokontrola solvera JS (tryb direct): " << program << " --check-solver\n"
               << "Tryby: invidious (domyślny), local (yt-dlp), direct (własna implementacja)\n"
               << "Przyklad: " << program
               << " --url \"https://youtu.be/ID\" --format mp3 --bitrate 192k\n"
@@ -34,6 +36,7 @@ int main(int argc, char** argv) {
     std::string mode = "invidious"; // invidious, local, direct
     std::string yt_dlp_path;
     std::string ffmpeg_path;
+    bool check_solver = false;
 
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -45,8 +48,19 @@ int main(int argc, char** argv) {
         else if (arg == "--mode" && i + 1 < argc) mode = argv[++i];
         else if (arg == "--yt-dlp" && i + 1 < argc) yt_dlp_path = argv[++i];
         else if (arg == "--ffmpeg" && i + 1 < argc) ffmpeg_path = argv[++i];
+        else if (arg == "--check-solver") check_solver = true;
         else if (arg == "--help" || arg == "-h") { print_usage(argv[0]); return 0; }
         else { std::cerr << "Nieznany lub niekompletny parametr: " << arg << '\n'; print_usage(argv[0]); return 1; }
+    }
+
+    if (check_solver) {
+        try {
+            const ytdl::YoutubeClient client;
+            return ytdl::SolverSelfTest::run(client, std::cout) ? 0 : 1;
+        } catch (const std::exception& error) {
+            std::cerr << "Blad: " << error.what() << '\n';
+            return 1;
+        }
     }
 
     if (url.empty()) { print_usage(argv[0]); return 1; }

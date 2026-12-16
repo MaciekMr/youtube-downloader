@@ -8,9 +8,16 @@ namespace ytdl {
 
 // InnerTube client identities that still hand out plain stream URLs.
 enum class InnertubeClient {
-    VisionOs,   // VISIONOS (plain sig= URLs; needs visitor data from the watch page)
+    VisionOs,   // VISIONOS: yt-dlp's JS-less default - plain stream URLs, no player script, no PO token
     Android,    // ANDROID
-    AndroidVr   // ANDROID_VR (does not need a PO token)
+    AndroidVr,  // ANDROID_VR
+    Tv          // TVHTML5: no PO token, but needs the player script (sig / n challenges)
+};
+
+// Extra data some clients put into the player request.
+struct PlayerRequestOptions {
+    std::string signature_timestamp;   // "sts" of the player script that will decipher the URLs
+    std::string visitor_data;          // VISITOR_DATA from the watch page
 };
 
 // All network traffic of the "direct" mode: watch page, InnerTube player
@@ -23,18 +30,16 @@ public:
     static std::string browser_user_agent();
     static std::string client_label(InnertubeClient client);
 
-    // VISITOR_DATA out of the watch page's ytcfg.set(...) call (the VISIONOS
-    // player request is rejected without it). Throws when absent.
-    static std::string visitor_data_from_html(const std::string& watch_page_html);
-
     // Downloads the HTML of a watch page (youtu.be links are redirected).
     std::string download_watch_page(const std::string& url) const;
 
+    // Downloads a player script; `player_path` is e.g. "/s/player/<id>/player_ias_tcl.vflset/en_US/base.js".
+    std::string download_player_js(const std::string& player_path) const;
+
     // Asks the InnerTube player endpoint as `client`; returns the raw player
     // response JSON. Throws when the response has no streamingData.
-    // `visitor_data` is only used by VISIONOS (X-Goog-Visitor-Id header).
     std::string fetch_player_json(const std::string& video_id, InnertubeClient client,
-                                  const std::string& visitor_data = {}) const;
+                                  const PlayerRequestOptions& options = {}) const;
 
     // Downloads a stream URL (absolute googlevideo.com link) into memory, in
     // 10 MB chunks (googlevideo rejects a plain GET of the whole file).

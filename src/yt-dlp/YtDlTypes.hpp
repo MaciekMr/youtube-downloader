@@ -15,7 +15,9 @@ struct VideoInfo {
 };
 
 struct AudioFormat {
-    std::string url;
+    std::string url;               // may still carry an unsolved `n` parameter
+    std::string signature;         // encrypted signature ("s") when the format came as a signatureCipher
+    std::string signatureParam;    // query parameter the solved signature goes into ("sp")
     std::string mimeType;
     int bitrate = -1;
     std::string itag;

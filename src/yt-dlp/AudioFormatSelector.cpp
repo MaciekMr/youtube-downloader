@@ -4,7 +4,6 @@
 #include "UrlUtils.hpp"
 #include "util/Log.hpp"
 
-#include <functional>
 #include <initializer_list>
 #include <optional>
 #include <regex>
@@ -17,23 +16,28 @@ using util::debug_log;
 
 namespace {
 
-// Resolves the stream URL of one format entry: plain `url`, a (signature)cipher,
-// or the SABR URL. Returns "" when the entry has none of them.
-std::string resolve_stream_url(const json& fmt,
-                               const std::function<std::string(const std::string&)>& decipher) {
-    if (std::string plain = json_util::get_string(fmt, "url"); !plain.empty()) return plain;
+struct StreamSource {
+    std::string url;
+    std::string signature;
+    std::string signature_param;
+};
+
+// Locates the stream URL of one format entry: plain `url`, a (signature)cipher,
+// or the SABR URL. `url` is empty when the entry has none of them.
+StreamSource resolve_stream_source(const json& fmt) {
+    if (std::string plain = json_util::get_string(fmt, "url"); !plain.empty()) return {plain, "", ""};
 
     for (const char* key : {"signatureCipher", "cipher"}) {
         const std::string cipher = json_util::get_string(fmt, key);
         if (!cipher.empty()) {
-            debug_log(std::string("parsing ") + key);
-            return url::stream_url_from_cipher(cipher, decipher);
+            const url::Cipher parts = url::parse_cipher(cipher);
+            return {parts.url, parts.signature, parts.signature_param};
         }
     }
 
     if (std::string sabr = json_util::get_string(fmt, "serverAbrStreamingUrl"); !sabr.empty()) {
         debug_log("using serverAbrStreamingUrl (SABR)");
-        return sabr;
+        return {sabr, "", ""};
     }
     return {};
 }
@@ -60,10 +64,9 @@ struct SkipCounts {
     int not_audio = 0;
 };
 
-std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipped,
-                                              const std::function<std::string(const std::string&)>& decipher) {
-    const std::string stream_url = resolve_stream_url(fmt, decipher);
-    if (stream_url.empty()) {
+std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipped) {
+    const StreamSource source = resolve_stream_source(fmt);
+    if (source.url.empty()) {
         ++skipped.no_url;
         return std::nullopt;
     }
@@ -78,7 +81,9 @@ std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipp
     if (!bitrate) return std::nullopt;
 
     AudioFormat candidate;
-    candidate.url = stream_url;
+    candidate.url = source.url;
+    candidate.signature = source.signature;
+    candidate.signatureParam = source.signature_param;
     candidate.mimeType = mime;
     candidate.itag = read_itag(fmt);
     candidate.bitrate = *bitrate;
@@ -88,9 +93,7 @@ std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipp
 
 } // namespace
 
-AudioFormat AudioFormatSelector::select_best(
-    const std::string& player_json,
-    const std::function<std::string(const std::string&)>& decipher) {
+AudioFormat AudioFormatSelector::select_best(const std::string& player_json) {
     json player_data;
     try {
         player_data = json::parse(player_json);
@@ -117,7 +120,7 @@ AudioFormat AudioFormatSelector::select_best(
         debug_log(std::string(list_name) + " array size: " + std::to_string(list_it->size()));
         for (const json& fmt : *list_it) {
             try {
-                const auto candidate = parse_audio_format(fmt, skipped, decipher);
+                const auto candidate = parse_audio_format(fmt, skipped);
                 if (candidate && candidate->bitrate > best.bitrate) best = *candidate;
             } catch (const std::exception& e) {
                 debug_log(std::string("skipping format: ") + e.what());

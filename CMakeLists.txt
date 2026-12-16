@@ -1,11 +1,9 @@
-cmake_minimum_required(VERSION 3.21)
-project(YoutubeDownloader LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.28)
+project(YoutubeDownloader LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_C_STANDARD 11)
-set(CMAKE_C_STANDARD_REQUIRED ON)
 
 if(MSVC)
     # Sources are UTF-8 (Polish messages); without this MSVC reads them as ANSI.
@@ -18,8 +16,21 @@ include(FetchContent)
 FetchContent_Declare(
     nlohmann_json
     URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
-FetchContent_MakeAvailable(nlohmann_json)
+
+# QuickJS (quickjs-ng) - runs the yt-dlp-ejs challenge solver in-process.
+# Only the library is built (EXCLUDE_FROM_ALL keeps the qjs/qjsc executables out).
+set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    quickjs
+    URL https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(nlohmann_json quickjs)
 
 # --- Boost (header-only: Beast + Asio) ---------------------------------------
 if(WIN32)
@@ -49,27 +60,6 @@ endif()
 set(OPENSSL_USE_STATIC_LIBS OFF)
 find_package(OpenSSL REQUIRED)
 
-# --- QuickJS (vendored, third_party/quickjs) ---------------------------------
-# Minimal core set: quickjs.c + cutils/dtoa/libregexp/libunicode.
-# CONFIG_VERSION must match the vendored VERSION file.
-add_library(quickjs STATIC
-    third_party/quickjs/quickjs.c
-    third_party/quickjs/cutils.c
-    third_party/quickjs/dtoa.c
-    third_party/quickjs/libregexp.c
-    third_party/quickjs/libunicode.c
-)
-# quickjs.h is the only header the yt_dlp sources need; keep it PRIVATE-ish
-# via a dedicated interface so the vendored directory does not leak onto the
-# include path of every consumer (it once shadowed the standard <version>).
-target_include_directories(quickjs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/quickjs)
-target_compile_definitions(quickjs PRIVATE
-    _CRT_SECURE_NO_WARNINGS
-    # quickjs.h interpolates CONFIG_VERSION into the version string; it must
-    # match the vendored VERSION file.
-    CONFIG_VERSION="2026-06-04"
-)
-
 # --- Libraries ---------------------------------------------------------------
 # Shared string / shell helpers
 add_library(ytdl_util STATIC
@@ -77,6 +67,23 @@ add_library(ytdl_util STATIC
     src/util/Shell.cpp
 )
 target_include_directories(ytdl_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+# Embedded JavaScript: QuickJS wrapper + the yt-dlp-ejs solver scripts
+include(cmake/EmbedFile.cmake)
+set(YTDL_EMBED_DIR "${CMAKE_CURRENT_BINARY_DIR}/embedded")
+file(MAKE_DIRECTORY "${YTDL_EMBED_DIR}")
+embed_text_file("${CMAKE_CURRENT_SOURCE_DIR}/third_party/yt-dlp-ejs/yt.solver.lib.min.js"
+                "${YTDL_EMBED_DIR}/solver_lib.cpp" solver_lib_script)
+embed_text_file("${CMAKE_CURRENT_SOURCE_DIR}/third_party/yt-dlp-ejs/yt.solver.core.min.js"
+                "${YTDL_EMBED_DIR}/solver_core.cpp" solver_core_script)
+
+add_library(ytdl_js STATIC
+    src/js/JsEngine.cpp
+    "${YTDL_EMBED_DIR}/solver_lib.cpp"
+    "${YTDL_EMBED_DIR}/solver_core.cpp"
+)
+target_include_directories(ytdl_js PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(ytdl_js PUBLIC qjs)
 
 # HTTPS client (Boost.Beast + OpenSSL)
 add_library(http_client STATIC
@@ -96,11 +103,13 @@ add_library(yt_dlp STATIC
     src/yt-dlp/AudioFormatSelector.cpp
     src/yt-dlp/AudioConverter.cpp
     src/yt-dlp/UrlUtils.cpp
-    src/yt-dlp/JsEngine.cpp
-    src/yt-dlp/SigDecipher.cpp
+    src/yt-dlp/ChallengeSolver.cpp
+    src/yt-dlp/PlayerJsLocator.cpp
+    src/yt-dlp/StreamUrlResolver.cpp
+    src/yt-dlp/SolverSelfTest.cpp
 )
 target_include_directories(yt_dlp PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/yt-dlp)
-target_link_libraries(yt_dlp PUBLIC nlohmann_json::nlohmann_json http_client ytdl_util PRIVATE quickjs)
+target_link_libraries(yt_dlp PUBLIC nlohmann_json::nlohmann_json http_client ytdl_util ytdl_js)
 
 # Invidious / yt-dlp modes
 add_library(youtube_downloader STATIC
@@ -123,15 +132,28 @@ if(YTDL_TOOLS_DIR)
     )
 endif()
 
+# The JS engine recurses deeply while parsing the player script; the default
+# 1 MB Windows stack is too small for that.
+function(ytdl_enlarge_stack target)
+    if(MSVC)
+        target_link_options(${target} PRIVATE /STACK:16777216)
+    elseif(WIN32)
+        target_link_options(${target} PRIVATE -Wl,--stack,16777216)
+    endif()
+endfunction()
+ytdl_enlarge_stack(youtube-downloader)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(downloader_tests tests/DownloaderTests.cpp)
     target_link_libraries(downloader_tests PRIVATE youtube_downloader)
     add_test(NAME downloader_tests COMMAND downloader_tests)
+    ytdl_enlarge_stack(downloader_tests)
 
     add_executable(ytdl_tests tests/YtDlTests.cpp)
     target_link_libraries(ytdl_tests PRIVATE youtube_downloader)
     add_test(NAME ytdl_tests COMMAND ytdl_tests)
+    ytdl_enlarge_stack(ytdl_tests)
 endif()
 
 # Copy the OpenSSL runtime DLLs next to the executables (Windows only).

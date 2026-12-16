@@ -1,10 +1,12 @@
 #pragma once
 
 #include "AudioConverter.hpp"
+#include "ChallengeSolver.hpp"
 #include "YoutubeClient.hpp"
 #include "YtDlTypes.hpp"
 
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -14,6 +16,9 @@ namespace ytdl {
 // This class only orchestrates the helpers:
 //   YoutubeClient          - HTTP traffic
 //   PlayerResponseParser   - ytInitialPlayerResponse -> VideoInfo
+//   PlayerJsLocator        - player script path, sts, visitor data
+//   ChallengeSolver        - yt-dlp-ejs solver running in embedded QuickJS
+//   StreamUrlResolver      - applies solved sig / n to a stream URL
 //   AudioFormatSelector    - best audio stream of a player response
 //   AudioConverter         - ffmpeg conversion
 class YtDl {
@@ -21,7 +26,11 @@ public:
     explicit YtDl(std::string ffmpeg_path = "ffmpeg");
 
     VideoInfo extract_info(const std::string& url) const;
+
+    // Best audio format of the first source that has one. The URL is returned
+    // as received: its `n` / signature challenges are NOT solved yet.
     AudioFormat get_best_audio_format(const std::string& url) const;
+
     std::string download_audio(const std::string& url, const std::string& output_dir) const;
     std::string convert_audio(const std::string& input_path,
                               const std::string& output_path,
@@ -29,24 +38,30 @@ public:
                               const std::string& bitrate) const;
 
 private:
-    // A place a player response can come from, tried in order. VISIONOS gives
-    // plain sig= URLs; the watch page is SABR-only these days (no stream
-    // URLs), so the Android clients follow as fallbacks.
+    // A place a player response can come from, tried in order.
     struct PlayerSource {
         std::string label;
-        std::string user_agent;                     // must match the client that made the URLs
+        std::string user_agent;                       // must match the client that made the URLs
         std::function<std::string()> load_json;
+        // Filled by load_json when the client's URLs must be deciphered with a player script.
+        std::shared_ptr<std::string> player_js;
     };
 
-    // Watch page -> ytInitialPlayerResponse JSON.
-    std::string load_player_json(const std::string& url) const;
+    struct WatchPage {
+        std::string html;
+        std::string player_json;   // ytInitialPlayerResponse
+    };
 
-    std::vector<PlayerSource> player_sources(const std::string& watch_page_json,
-                                             const std::string& watch_page_html,
-                                             const std::string& video_id) const;
+    WatchPage load_watch_page(const std::string& url) const;
+
+    std::vector<PlayerSource> player_sources(const WatchPage& page, const std::string& video_id) const;
+
+    // `n` / signature challenges -> final stream URL.
+    std::string finalize_stream_url(const AudioFormat& format, const PlayerSource& source) const;
 
     YoutubeClient client_;
     AudioConverter converter_;
+    ChallengeSolver solver_;
 };
 
 } // namespace ytdl

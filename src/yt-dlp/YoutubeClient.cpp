@@ -20,39 +20,19 @@ constexpr const char* kBrowserUserAgent =
 constexpr const char* kAndroidUserAgent =
     "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip";
 
-constexpr const char* kAndroidVrUserAgent =
-    "com.google.android.apps.youtube.vr.oculus/1.65.10 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip";
+constexpr const char* kTvUserAgent =
+    "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), Unknown_TV_Unknown_0/Unknown (Unknown, Unknown)";
 
-// yt-dlp's VISIONOS client - the last one serving plain `sig=` stream URLs
-// without a PO token (yt-dlp/yt_dlp/extractor/_extractors.py).
+// yt-dlp's VISIONOS client (yt_dlp/extractor/youtube/_base.py, INNERTUBE_CLIENTS['visionos']).
 constexpr const char* kVisionOsUserAgent =
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
+constexpr const char* kVisionOsClientVersion = "1.02";
 
-// Converts JS `\xHH` escapes (ytcfg.set strings are JS-escaped, not JSON)
-// back to bytes. Anything else stays verbatim.
-std::string unescape_js(const std::string& input) {
-    std::string out;
-    out.reserve(input.size());
-    for (std::size_t i = 0; i < input.size(); ++i) {
-        if (input[i] == '\\' && i + 3 < input.size() && input[i + 1] == 'x') {
-            const auto hex = [](char c) -> int {
-                if (c >= '0' && c <= '9') return c - '0';
-                if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-                if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-                return -1;
-            };
-            const int hi = hex(input[i + 2]);
-            const int lo = hex(input[i + 3]);
-            if (hi >= 0 && lo >= 0) {
-                out += static_cast<char>(hi * 16 + lo);
-                i += 3;
-                continue;
-            }
-        }
-        out += input[i];
-    }
-    return out;
-}
+constexpr const char* kTvClientVersion = "7.20260707.07.00";
+constexpr const char* kAndroidVrClientVersion = "1.65.10";
+
+constexpr const char* kAndroidVrUserAgent =
+    "com.google.android.apps.youtube.vr.oculus/1.65.10 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip";
 
 // Size of the stream from the `clen=` query parameter of a googlevideo URL
 // (0 when absent).
@@ -68,40 +48,71 @@ std::size_t content_length_from_url(const std::string& url) {
     return 0;
 }
 
-json client_context(InnertubeClient client) {
+json client_context(InnertubeClient client, const PlayerRequestOptions& options) {
     json c;
     c["hl"] = "en";
-    if (client == InnertubeClient::VisionOs) {
+    switch (client) {
+    case InnertubeClient::VisionOs:
         c["clientName"] = "VISIONOS";
-        c["clientVersion"] = "1.02";
+        c["clientVersion"] = kVisionOsClientVersion;
         c["deviceMake"] = "Apple";
         c["deviceModel"] = "RealityDevice17,1";
         c["osName"] = "visionOS";
         c["osVersion"] = "26.5.23O471";
-    } else if (client == InnertubeClient::AndroidVr) {
+        break;
+    case InnertubeClient::AndroidVr:
         c["clientName"] = "ANDROID_VR";
-        c["clientVersion"] = "1.65.10";
+        c["clientVersion"] = kAndroidVrClientVersion;
         c["deviceMake"] = "Oculus";
         c["deviceModel"] = "Quest 3";
         c["androidSdkVersion"] = 32;
         c["osName"] = "Android";
         c["osVersion"] = "12L";
-    } else {
+        break;
+    case InnertubeClient::Tv:
+        c["clientName"] = "TVHTML5";
+        c["clientVersion"] = kTvClientVersion;
+        c["timeZone"] = "UTC";
+        c["utcOffsetMinutes"] = 0;
+        break;
+    case InnertubeClient::Android:
+    default:
         c["clientName"] = "ANDROID";
         c["clientVersion"] = "20.10.38";
         c["androidSdkVersion"] = 30;
+        break;
     }
     c["userAgent"] = YoutubeClient::user_agent_for(client);
+    if (!options.visitor_data.empty()) c["visitorData"] = options.visitor_data;
     return c;
+}
+
+// Numeric id YouTube expects in X-YouTube-Client-Name (0 = do not send the header).
+int client_header_id(InnertubeClient client) {
+    switch (client) {
+    case InnertubeClient::VisionOs: return 101;
+    case InnertubeClient::AndroidVr: return 28;
+    case InnertubeClient::Tv: return 7;
+    default: return 0;
+    }
+}
+
+const char* client_header_version(InnertubeClient client) {
+    switch (client) {
+    case InnertubeClient::VisionOs: return kVisionOsClientVersion;
+    case InnertubeClient::Tv: return kTvClientVersion;
+    default: return kAndroidVrClientVersion;
+    }
 }
 
 } // namespace
 
 std::string YoutubeClient::user_agent_for(InnertubeClient client) {
     switch (client) {
-        case InnertubeClient::VisionOs:  return kVisionOsUserAgent;
-        case InnertubeClient::AndroidVr: return kAndroidVrUserAgent;
-        default:                          return kAndroidUserAgent;
+    case InnertubeClient::VisionOs: return kVisionOsUserAgent;
+    case InnertubeClient::AndroidVr: return kAndroidVrUserAgent;
+    case InnertubeClient::Tv: return kTvUserAgent;
+    default: return kAndroidUserAgent;
     }
 }
 
@@ -109,21 +120,11 @@ std::string YoutubeClient::browser_user_agent() { return kBrowserUserAgent; }
 
 std::string YoutubeClient::client_label(InnertubeClient client) {
     switch (client) {
-        case InnertubeClient::VisionOs:  return "InnerTube VISIONOS";
-        case InnertubeClient::AndroidVr: return "InnerTube ANDROID_VR";
-        default:                          return "InnerTube ANDROID";
+    case InnertubeClient::VisionOs: return "InnerTube VISIONOS";
+    case InnertubeClient::AndroidVr: return "InnerTube ANDROID_VR";
+    case InnertubeClient::Tv: return "InnerTube TV";
+    default: return "InnerTube ANDROID";
     }
-}
-
-std::string YoutubeClient::visitor_data_from_html(const std::string& watch_page_html) {
-    // ytcfg.set({... "VISITOR_DATA":"\x22...\x22" ...}) - the string is JS
-    // escaped, so capture the raw value and unescape `\xHH` sequences.
-    static const std::regex visitor_regex(R"re("VISITOR_DATA"\s*:\s*"([^"]*)")re");
-    std::smatch match;
-    if (std::regex_search(watch_page_html, match, visitor_regex) && !match[1].str().empty()) {
-        return unescape_js(match[1].str());
-    }
-    throw std::runtime_error("Nie znaleziono VISITOR_DATA na stronie wideo");
 }
 
 std::string YoutubeClient::download_watch_page(const std::string& url) const {
@@ -148,7 +149,7 @@ std::string YoutubeClient::download_watch_page(const std::string& url) const {
     request.headers = {
         {"User-Agent", kBrowserUserAgent},
         {"Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"},
-        {"Accept-Language", "en-US,en;q=0.9"},
+        {"Accept-Language", "en-US,en;q=0.5"},
         {"Accept-Encoding", "identity"},
         {"DNT", "1"},
         {"Upgrade-Insecure-Requests", "1"},
@@ -163,18 +164,48 @@ std::string YoutubeClient::download_watch_page(const std::string& url) const {
     }
 }
 
-// InnerTube player endpoint with an app-client context. These clients still
-// serve plain `url` fields (VISIONOS with plain sig=), while the watch page
-// (WEB client) now serves SABR-only formats without any URL.
-std::string YoutubeClient::fetch_player_json(const std::string& video_id, InnertubeClient client,
-                                             const std::string& visitor_data) const {
-    json body;
-    body["context"]["client"] = client_context(client);
-    body["videoId"] = video_id;
+std::string YoutubeClient::download_player_js(const std::string& player_path) const {
+    if (player_path.empty() || player_path[0] != '/') {
+        throw std::runtime_error("Niepoprawna sciezka odtwarzacza: " + player_path);
+    }
 
-    if (client == InnertubeClient::VisionOs) {
-        // Exactly what yt-dlp sends for VISIONOS.
-        body["playbackContext"]["contentPlaybackContext"]["html5Preference"] = "HTML5_PREF_WANTS";
+    http::Request request;
+    request.host = "www.youtube.com";
+    request.port = 443;
+    request.target = player_path;
+    request.follow_location = true;
+    request.connect_timeout_seconds = 15;
+    request.read_timeout_seconds = 60;
+    request.headers = {
+        {"User-Agent", kBrowserUserAgent},
+        {"Accept", "*/*"},
+        {"Accept-Encoding", "identity"},
+        {"Referer", "https://www.youtube.com/"}
+    };
+
+    try {
+        return http::https_request(request).body;
+    } catch (const std::exception& ex) {
+        throw std::runtime_error("Blad pobierania odtwarzacza " + player_path + ": " + ex.what());
+    }
+}
+
+// InnerTube player endpoint with an app-client context. These clients still
+// serve plain `url` fields, while the watch page (WEB client) now serves
+// SABR-only formats without any URL.
+std::string YoutubeClient::fetch_player_json(const std::string& video_id, InnertubeClient client,
+                                             const PlayerRequestOptions& options) const {
+    json body;
+    body["context"]["client"] = client_context(client, options);
+    body["videoId"] = video_id;
+    if (client != InnertubeClient::Android) {
+        // Same extras yt-dlp sends for the clients that need them.
+        json content_context;
+        content_context["html5Preference"] = "HTML5_PREF_WANTS";
+        if (!options.signature_timestamp.empty()) {
+            content_context["signatureTimestamp"] = std::stoi(options.signature_timestamp);
+        }
+        body["playbackContext"]["contentPlaybackContext"] = content_context;
         body["contentCheckOk"] = true;
         body["racyCheckOk"] = true;
     }
@@ -193,21 +224,15 @@ std::string YoutubeClient::fetch_player_json(const std::string& video_id, Innert
         {"Content-Type", "application/json"},
         {"Accept", "application/json"}
     };
-    switch (client) {
-        case InnertubeClient::VisionOs:
-            request.headers.push_back({"X-YouTube-Client-Name", "101"});
-            request.headers.push_back({"X-YouTube-Client-Version", "1.02"});
-            request.headers.push_back({"Origin", "https://www.youtube.com"});
-            if (!visitor_data.empty()) {
-                request.headers.push_back({"X-Goog-Visitor-Id", visitor_data});
-            }
-            break;
-        case InnertubeClient::AndroidVr:
-            request.headers.push_back({"X-YouTube-Client-Name", "28"});
-            request.headers.push_back({"X-YouTube-Client-Version", "1.65.10"});
-            break;
-        default:
-            break;
+    if (const int header_id = client_header_id(client); header_id != 0) {
+        request.headers.push_back({"X-YouTube-Client-Name", std::to_string(header_id)});
+        request.headers.push_back({"X-YouTube-Client-Version", client_header_version(client)});
+    }
+    if (client == InnertubeClient::Tv || client == InnertubeClient::VisionOs) {
+        request.headers.push_back({"Origin", "https://www.youtube.com"});
+    }
+    if (!options.visitor_data.empty()) {
+        request.headers.push_back({"X-Goog-Visitor-Id", options.visitor_data});
     }
 
     const std::string label = client_label(client);
@@ -287,9 +312,7 @@ http::Response YoutubeClient::download_stream(const std::string& stream_url,
         request.read_timeout_seconds = 60;
         request.accepted_status = {200, 206, 403, 416};
         request.headers = {{"User-Agent", user_agent}};
-        if (user_agent == kBrowserUserAgent || user_agent == kVisionOsUserAgent) {
-            request.headers.push_back({"Referer", "https://www.youtube.com/"});
-        }
+        if (user_agent == kBrowserUserAgent) request.headers.push_back({"Referer", "https://www.youtube.com/"});
 
         if (mode == RangeMode::Header) {
             request.headers.push_back({"Range", "bytes=" + range});

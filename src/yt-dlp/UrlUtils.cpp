@@ -51,9 +51,7 @@ std::map<std::string, std::string> parse_query(const std::string& query) {
     return params;
 }
 
-std::string stream_url_from_cipher(
-    const std::string& cipher,
-    const std::function<std::string(const std::string&)>& decipher) {
+Cipher parse_cipher(const std::string& cipher) {
     // The cipher is a query string whose values are percent-encoded; decode
     // each value exactly once (decoding the whole string first would split
     // the embedded stream URL at its own '&').
@@ -64,23 +62,12 @@ std::string stream_url_from_cipher(
         throw std::runtime_error("Nie znaleziono URL w signatureCipher");
     }
 
-    std::string url = url_it->second;
-    const auto sig_it = params.find("s");
-    if (sig_it != params.end()) {
-        std::string signature = sig_it->second;
-        if (decipher) {
-            try {
-                signature = decipher(signature);
-            } catch (const std::exception&) {
-                // keep the raw signature when deciphering fails
-            }
-        }
-        const auto sp_it = params.find("sp");
-        const std::string param_name = sp_it != params.end() ? sp_it->second : "signature";
-        url += (url.find('?') == std::string::npos) ? '?' : '&';
-        url += param_name + "=" + signature;
-    }
-    return url;
+    Cipher result;
+    result.url = url_it->second;
+    if (const auto it = params.find("s"); it != params.end()) result.signature = it->second;
+    const auto sp_it = params.find("sp");
+    result.signature_param = sp_it != params.end() ? sp_it->second : "signature";
+    return result;
 }
 
 } // namespace ytdl::url

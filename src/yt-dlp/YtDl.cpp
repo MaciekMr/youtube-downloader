@@ -1,8 +1,9 @@
 #include "YtDl.hpp"
 
 #include "AudioFormatSelector.hpp"
+#include "PlayerJsLocator.hpp"
 #include "PlayerResponseParser.hpp"
-#include "SigDecipher.hpp"
+#include "StreamUrlResolver.hpp"
 #include "util/Log.hpp"
 #include "util/Text.hpp"
 
@@ -22,88 +23,99 @@ constexpr const char* kPlayerResponseMarker = "ytInitialPlayerResponse";
 
 YtDl::YtDl(std::string ffmpeg_path) : converter_(std::move(ffmpeg_path)) {}
 
-std::string YtDl::load_player_json(const std::string& url) const {
-    const std::string html = client_.download_watch_page(url);
-    std::string player_json = PlayerResponseParser::extract_json_object(html, kPlayerResponseMarker);
-    debug_log("JSON length: " + std::to_string(player_json.length()));
-    return player_json;
-}
-
-// Watch page HTML plus the ytInitialPlayerResponse JSON out of it. Both are
-// needed: the HTML for VISITOR_DATA and base.js, the JSON as the first source.
-namespace {
-struct WatchPage {
-    std::string html;
-    std::string player_json;
-    std::string video_id;
-};
-} // namespace
-
-static WatchPage fetch_watch_page(const YoutubeClient& client, const std::string& url) {
+YtDl::WatchPage YtDl::load_watch_page(const std::string& url) const {
     WatchPage page;
-    page.html = client.download_watch_page(url);
+    page.html = client_.download_watch_page(url);
     page.player_json = PlayerResponseParser::extract_json_object(page.html, kPlayerResponseMarker);
     debug_log("JSON length: " + std::to_string(page.player_json.length()));
-    try {
-        page.video_id = PlayerResponseParser::parse_video_info(page.player_json).id;
-    } catch (const std::exception& e) {
-        debug_log(std::string("WARN: no videoDetails: ") + e.what());
-    }
     return page;
 }
 
-// Deciphers cipher `s=` signatures lazily (base.js is downloaded only when a
-// cipher actually shows up). Failures propagate - stream_url_from_cipher then
-// falls back to the raw signature.
-static std::function<std::string(const std::string&)> make_decipher(const YoutubeClient& client,
-                                                                    const std::string& watch_html) {
-    auto decipher = std::make_shared<SigDecipher>(client, watch_html);
-    return [decipher](const std::string& signature) {
-        decipher->ensure_ready();
-        return decipher->decipher(signature);
-    };
-}
-
-std::vector<YtDl::PlayerSource> YtDl::player_sources(const std::string& watch_page_json,
-                                                     const std::string& watch_page_html,
-                                                     const std::string& video_id) const {
+std::vector<YtDl::PlayerSource> YtDl::player_sources(const WatchPage& page, const std::string& video_id) const {
     std::vector<PlayerSource> sources;
+    const std::string visitor_data = PlayerJsLocator::extract_visitor_data(page.html);
 
-    // VISIONOS first - it serves plain sig= URLs that googlevideo accepts
-    // without a PO token. Needs VISITOR_DATA from the watch page.
-    try {
-        const std::string visitor_data = YoutubeClient::visitor_data_from_html(watch_page_html);
-        sources.push_back({YoutubeClient::client_label(InnertubeClient::VisionOs),
-                           YoutubeClient::user_agent_for(InnertubeClient::VisionOs),
-                           [this, video_id, visitor_data] {
-                               return client_.fetch_player_json(video_id, InnertubeClient::VisionOs, visitor_data);
-                           }});
-    } catch (const std::exception& e) {
-        debug_log(std::string("VISIONOS: pominiety (") + e.what() + ")");
+    // 1. VISIONOS: yt-dlp's JS-less default client. Plain stream URLs, no player
+    //    script and no PO token - but the request needs VISITOR_DATA.
+    if (visitor_data.empty()) {
+        debug_log("InnerTube VISIONOS: pominiety (brak VISITOR_DATA na stronie wideo)");
+    } else {
+        PlayerSource visionos;
+        visionos.label = YoutubeClient::client_label(InnertubeClient::VisionOs);
+        visionos.user_agent = YoutubeClient::user_agent_for(InnertubeClient::VisionOs);
+        visionos.load_json = [this, video_id, visitor_data] {
+            PlayerRequestOptions options;
+            options.visitor_data = visitor_data;
+            return client_.fetch_player_json(video_id, InnertubeClient::VisionOs, options);
+        };
+        sources.push_back(std::move(visionos));
     }
 
-    sources.push_back({"strona wideo", YoutubeClient::browser_user_agent(),
-                       [watch_page_json] { return watch_page_json; }});
+    // 2. TV client: needs no PO token, but its URLs carry `n` / signature challenges
+    //    that are solved with the player script in embedded QuickJS.
+    {
+        auto player_js = std::make_shared<std::string>();
+        PlayerSource tv;
+        tv.label = YoutubeClient::client_label(InnertubeClient::Tv);
+        tv.user_agent = YoutubeClient::user_agent_for(InnertubeClient::Tv);
+        tv.player_js = player_js;
+        tv.load_json = [this, html = page.html, video_id, visitor_data, player_js] {
+            const std::string page_path = PlayerJsLocator::find_player_path(html);
+            if (page_path.empty()) throw std::runtime_error("Nie znaleziono adresu odtwarzacza (jsUrl) na stronie wideo");
+            const std::string tv_path = PlayerJsLocator::tv_player_path(page_path);
+            debug_log("odtwarzacz TV: " + tv_path);
 
+            *player_js = client_.download_player_js(tv_path);
+            debug_log("pobrano odtwarzacz: " + std::to_string(player_js->size() / 1024) + " KB");
+
+            PlayerRequestOptions options;
+            options.signature_timestamp = PlayerJsLocator::extract_signature_timestamp(*player_js);
+            options.visitor_data = visitor_data;
+            debug_log("signatureTimestamp: " + (options.signature_timestamp.empty() ? std::string("brak") : options.signature_timestamp)
+                      + ", visitorData: " + (options.visitor_data.empty() ? "brak" : "jest"));
+            return client_.fetch_player_json(video_id, InnertubeClient::Tv, options);
+        };
+        sources.push_back(std::move(tv));
+    }
+
+    // 3. The watch page itself (SABR-only these days, so usually without URLs).
+    sources.push_back({"strona wideo", YoutubeClient::browser_user_agent(),
+                       [json = page.player_json] { return json; }, nullptr});
+
+    // 4. App clients - handy while they still work for a given video / network.
     for (const InnertubeClient client : {InnertubeClient::Android, InnertubeClient::AndroidVr}) {
         sources.push_back({YoutubeClient::client_label(client), YoutubeClient::user_agent_for(client),
-                           [this, video_id, client] { return client_.fetch_player_json(video_id, client); }});
+                           [this, video_id, client] { return client_.fetch_player_json(video_id, client); },
+                           nullptr});
     }
     return sources;
 }
 
+std::string YtDl::finalize_stream_url(const AudioFormat& format, const PlayerSource& source) const {
+    const SolverRequest request = StreamUrlResolver::challenges_for(format);
+    if (request.empty()) return format.url;
+
+    if (!source.player_js || source.player_js->empty()) {
+        if (!format.signature.empty()) {
+            throw std::runtime_error("Format wymaga rozwiazania podpisu, a nie ma kodu odtwarzacza");
+        }
+        return format.url;   // `n` only: try the URL as is
+    }
+    return StreamUrlResolver::resolve(format, *source.player_js, solver_);
+}
+
 VideoInfo YtDl::extract_info(const std::string& url) const {
-    return PlayerResponseParser::parse_video_info(load_player_json(url));
+    return PlayerResponseParser::parse_video_info(load_watch_page(url).player_json);
 }
 
 AudioFormat YtDl::get_best_audio_format(const std::string& url) const {
-    const WatchPage page = fetch_watch_page(client_, url);
-    const auto decipher = make_decipher(client_, page.html);
+    const WatchPage page = load_watch_page(url);
+    const std::string video_id = PlayerResponseParser::parse_video_info(page.player_json).id;
 
     std::string last_error = "brak zrodel";
-    for (const PlayerSource& source : player_sources(page.player_json, page.html, page.video_id)) {
+    for (const PlayerSource& source : player_sources(page, video_id)) {
         try {
-            return AudioFormatSelector::select_best(source.load_json(), decipher);
+            return AudioFormatSelector::select_best(source.load_json());
         } catch (const std::exception& e) {
             last_error = e.what();
             debug_log(source.label + ": " + last_error);
@@ -113,21 +125,22 @@ AudioFormat YtDl::get_best_audio_format(const std::string& url) const {
 }
 
 std::string YtDl::download_audio(const std::string& url, const std::string& output_dir) const {
-    const WatchPage page = fetch_watch_page(client_, url);
+    const WatchPage page = load_watch_page(url);
     const VideoInfo info = PlayerResponseParser::parse_video_info(page.player_json);
-    const auto decipher = make_decipher(client_, page.html);
 
     // Try each source until one yields a stream that can actually be downloaded.
     http::Response response;
     bool downloaded = false;
     std::string last_error = "brak zrodel";
-    for (const PlayerSource& source : player_sources(page.player_json, page.html, info.id)) {
+    for (const PlayerSource& source : player_sources(page, info.id)) {
         try {
-            const AudioFormat format = AudioFormatSelector::select_best(source.load_json(), decipher);
+            const AudioFormat format = AudioFormatSelector::select_best(source.load_json());
             debug_log(source.label + ": itag " + format.itag + ", " + format.mimeType);
-            debug_log("stream URL: " + format.url);
+
+            const std::string stream_url = finalize_stream_url(format, source);
+            debug_log("stream URL: " + stream_url);
             debug_log("pobieram audio...");
-            response = client_.download_stream(format.url, source.user_agent);
+            response = client_.download_stream(stream_url, source.user_agent);
             downloaded = true;
             break;
         } catch (const std::exception& e) {
