@@ -1,6 +1,7 @@
 #include "Downloader.hpp"
 #include "yt-dlp/SolverSelfTest.hpp"
 #include "yt-dlp/YtDl.hpp"
+#include "util/Text.hpp"
 
 #include <filesystem>
 #include <iostream>
@@ -102,12 +103,13 @@ int main(int argc, char** argv) {
             std::string temp_path = dl.download_audio(url, output);
             std::cout << "Konwersja do " << format << "...\n";
             // Derive final path by changing extension
-            std::filesystem::path temp_p(temp_path);
-            std::string final_name = temp_p.stem().string() + "." + format;
-            final_path = (std::filesystem::path(output) / final_name).string();
+            const std::filesystem::path temp_p = ytdl::util::path_from_utf8(temp_path);
+            const std::string final_name = ytdl::util::path_to_utf8(temp_p.stem()) + "." + format;
+            final_path = ytdl::util::path_to_utf8(
+                ytdl::util::path_from_utf8(output) / ytdl::util::path_from_utf8(final_name));
             dl.convert_audio(temp_path, final_path, format, bitrate);
             std::error_code remove_error;
-            std::filesystem::remove(temp_path, remove_error);
+            std::filesystem::remove(ytdl::util::path_from_utf8(temp_path), remove_error);
             status = 0;
         } else {
             std::cout << "Wyszukiwanie strumienia audio...\n";
@@ -121,7 +123,9 @@ int main(int argc, char** argv) {
             return status;
         }
 
-        std::cout << "Zapisano: " << std::filesystem::absolute(final_path) << '\n';
+        std::cout << "Zapisano: "
+                  << ytdl::util::path_to_utf8(std::filesystem::absolute(
+                         ytdl::util::path_from_utf8(final_path))) << '\n';
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "Blad: " << error.what() << '\n';

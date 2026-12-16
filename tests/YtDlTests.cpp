@@ -11,6 +11,7 @@
 #include "util/Text.hpp"
 
 #include <chrono>
+#include <filesystem>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -249,6 +250,18 @@ void test_text_utils() {
     CHECK(ytdl::util::normalize_bitrate("").empty());
 
     CHECK(ytdl::util::shell_quote("a\"b") == "\"a\\\"b\"");
+    const std::string unicode_filename = "The Art of Voice \xE2\x80\x93 Audiophile Singers & Iconic Tracks.webm";
+    CHECK(ytdl::util::shell_quote(unicode_filename) == "\"" + unicode_filename + "\"");
+    CHECK(ytdl::util::path_to_utf8(ytdl::util::path_from_utf8(unicode_filename)) == unicode_filename);
+}
+
+void test_shell_command_quoting(const char* executable) {
+    const std::string argument = "The Art of Voice & Iconic Tracks.webm";
+    const std::string command = ytdl::util::shell_quote(
+        ytdl::util::path_to_utf8(std::filesystem::absolute(
+            ytdl::util::path_from_utf8(executable))))
+        + " --shell-quote-test " + ytdl::util::shell_quote(argument);
+    CHECK(ytdl::util::run_command(command) == 0);
 }
 
 void test_split_absolute_url() {
@@ -268,7 +281,11 @@ void test_split_absolute_url() {
 
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--shell-quote-test") {
+        return std::string(argv[2]) == "The Art of Voice & Iconic Tracks.webm" ? 0 : 1;
+    }
+
     test_url_utils();
     test_json_extraction();
     test_video_info();
@@ -278,6 +295,7 @@ int main() {
     test_js_engine();
     test_challenge_solver();
     test_text_utils();
+    test_shell_command_quoting(argv[0]);
     test_split_absolute_url();
 
     if (failures != 0) {

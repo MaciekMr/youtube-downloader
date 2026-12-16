@@ -6,6 +6,25 @@
 
 namespace ytdl::util {
 
+std::filesystem::path path_from_utf8(const std::string& value) {
+    std::u8string encoded;
+    encoded.reserve(value.size());
+    for (const unsigned char ch : value) {
+        encoded.push_back(static_cast<char8_t>(ch));
+    }
+    return std::filesystem::path(encoded);
+}
+
+std::string path_to_utf8(const std::filesystem::path& value) {
+    const std::u8string encoded = value.u8string();
+    std::string result;
+    result.reserve(encoded.size());
+    for (const char8_t ch : encoded) {
+        result.push_back(static_cast<char>(ch));
+    }
+    return result;
+}
+
 std::string sanitize_filename(const std::string& name) {
     std::string out;
     out.reserve(name.size());

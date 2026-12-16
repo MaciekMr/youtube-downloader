@@ -153,11 +153,13 @@ std::string YtDl::download_audio(const std::string& url, const std::string& outp
     }
     debug_log("pobrano " + std::to_string(response.body.size()) + " bajtow (HTTP " + std::to_string(response.status) + ")");
 
-    std::filesystem::create_directories(output_dir);
+    const std::filesystem::path output_directory = util::path_from_utf8(output_dir);
+    std::filesystem::create_directories(output_directory);
     const std::string filename = util::sanitize_filename(info.title);
-    const std::string output_path = (std::filesystem::path(output_dir) / (filename + ".webm")).string();
+    const std::filesystem::path input_path = output_directory / util::path_from_utf8(filename + ".webm");
+    const std::string output_path = util::path_to_utf8(input_path);
 
-    std::ofstream file(output_path, std::ios::binary);
+    std::ofstream file(input_path, std::ios::binary);
     if (!file) {
         throw std::runtime_error("Nie mozna utworzyc pliku: " + output_path);
     }

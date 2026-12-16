@@ -1,8 +1,12 @@
 #pragma once
 
+#include <filesystem>
 #include <string>
 
 namespace ytdl::util {
+
+std::filesystem::path path_from_utf8(const std::string& value);
+std::string path_to_utf8(const std::filesystem::path& value);
 
 // Replaces characters that are illegal in Windows file names with '_'
 // and strips trailing dots/spaces. Never returns an empty string.

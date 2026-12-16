@@ -131,8 +131,9 @@ int Downloader::download_local(const std::string& youtube_url,
                                const std::string& yt_dlp_path,
                                const std::string& ffmpeg_path,
                                std::string& final_path) const {
-    std::filesystem::create_directories(output_directory);
-    final_path = output_directory;
+    const std::filesystem::path output_path = util::path_from_utf8(output_directory);
+    std::filesystem::create_directories(output_path);
+    final_path = util::path_to_utf8(output_path);
 
     const std::string normalized_bitrate = util::normalize_bitrate(bitrate);
 
@@ -146,8 +147,8 @@ int Downloader::download_local(const std::string& youtube_url,
     }
 
     const std::filesystem::path output_template =
-        std::filesystem::path(output_directory) / "%(title)s.%(ext)s";
-    command += " --output " + util::shell_quote(output_template.string())
+        output_path / util::path_from_utf8("%(title)s.%(ext)s");
+    command += " --output " + util::shell_quote(util::path_to_utf8(output_template))
         + " " + util::shell_quote(youtube_url);
 
     return util::run_command(command);
@@ -158,11 +159,12 @@ int Downloader::convert_audio(const Track& track,
                               const std::string& format,
                               const std::string& bitrate,
                               std::string& final_path) const {
-    std::filesystem::create_directories(output_directory);
+    const std::filesystem::path output_dir = util::path_from_utf8(output_directory);
+    std::filesystem::create_directories(output_dir);
 
     const std::string base = sanitize_filename(track.title);
-    std::filesystem::path out = std::filesystem::path(output_directory) / (base + "." + format);
-    final_path = out.string();
+    std::filesystem::path out = output_dir / util::path_from_utf8(base + "." + format);
+    final_path = util::path_to_utf8(out);
 
     std::string codec;
     std::string extra_format;
@@ -176,7 +178,7 @@ int Downloader::convert_audio(const Track& track,
 
     const std::string normalized_bitrate = util::normalize_bitrate(bitrate);
 
-    std::string command = "ffmpeg -y -hide_banner -loglevel error "
+    std::string command = "ffmpeg -y -hide_banner -loglevel info -stats -stats_period 0.5 "
         "-headers \"Referer: https://www.youtube.com/\r\nUser-Agent: Mozilla/5.0\r\n\" "
         "-i \"" + track.audio_url + "\" -vn -map 0:a:0 "
         "-b:a " + normalized_bitrate + " -c:a " + codec + " " + extra_format + " \"" + final_path + "\"";
