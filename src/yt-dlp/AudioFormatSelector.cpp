@@ -93,11 +93,24 @@ std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipp
     return candidate;
 }
 
+bool is_dolby_mime(const std::string& mime) {
+    return mime.find("ac-3") != std::string::npos || mime.find("ec-3") != std::string::npos;
+}
+
+// Dolby (ac-3/ec-3) preferowane nad AAC/Opus; przy równym kodeku wygrywa bitrate.
+bool audio_is_better(const AudioFormat& candidate, const AudioFormat& current) {
+    const bool candidate_dolby = is_dolby_mime(candidate.mimeType);
+    const bool current_dolby = is_dolby_mime(current.mimeType);
+    if (candidate_dolby != current_dolby) return candidate_dolby;
+    return candidate.bitrate > current.bitrate;
+}
+
 bool format_has_audio(const std::string& mime) {
     return mime.find("mp4a") != std::string::npos
         || mime.find("opus") != std::string::npos
         || mime.find("vorbis") != std::string::npos
-        || mime.find("aac") != std::string::npos;
+        || mime.find("aac") != std::string::npos
+        || is_dolby_mime(mime);
 }
 
 std::optional<VideoFormat> parse_video_format(const json& fmt, SkipCounts& skipped) {
@@ -163,7 +176,7 @@ AudioFormat AudioFormatSelector::select_best(const std::string& player_json) {
         for (const json& fmt : *list_it) {
             try {
                 const auto candidate = parse_audio_format(fmt, skipped);
-                if (candidate && candidate->bitrate > best.bitrate) best = *candidate;
+                if (candidate && audio_is_better(*candidate, best)) best = *candidate;
             } catch (const std::exception& e) {
                 debug_log(std::string("skipping format: ") + e.what());
             }

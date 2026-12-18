@@ -574,7 +574,23 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
             const std::string bitrate = control_text(window, ID_AUDIO_BITRATE);
 
             std::vector<JobSpec> jobs;
-            if (audio) {
+            // Jeden job wideo z --extract-audio gdy zaznaczono oba - audio
+            // powstaje z pliku mp4 (ffmpeg), bez drugiego pobierania ze źródła.
+            if (audio && video) {
+                std::vector<std::wstring> args = {
+                    L"--mode", mode, L"--video", L"--url", utf8_to_wide(url),
+                    L"--output", g_config.output,
+                    L"--resolution", utf8_to_wide(resolution),
+                    L"--bitrate", utf8_to_wide(bitrate),
+                    L"--extract-audio", utf8_to_wide(codec_format(audio_codec))
+                };
+                if (!g_config.ffmpeg.empty()) args.insert(args.end(), {L"--ffmpeg", g_config.ffmpeg});
+                if (!g_config.yt_dlp.empty()) args.insert(args.end(), {L"--yt-dlp", g_config.yt_dlp});
+                if (!g_config.cookies.empty()) args.insert(args.end(), {L"--cookies", g_config.cookies});
+                if (mode_index == 2) args.insert(args.end(), {L"--instance", g_config.instance});
+                jobs.push_back({L"Wideo + audio", std::move(args)});
+            }
+            else if (audio) {
                 std::vector<std::wstring> args = {
                     L"--mode", mode, L"--url", utf8_to_wide(url),
                     L"--output", g_config.output,

@@ -140,10 +140,12 @@ std::string YtDl::download_audio(const std::string& url, const std::string& outp
     // Try each source until one yields a stream that can actually be downloaded.
     http::Response response;
     bool downloaded = false;
+    std::string stream_ext = "webm";
     std::string last_error = "brak zrodel";
     for (const PlayerSource& source : player_sources(page, info.id)) {
         try {
             const AudioFormat format = AudioFormatSelector::select_best(source.load_json());
+            stream_ext = format.ext;
             debug_log(source.label + ": itag " + format.itag + ", " + format.mimeType);
 
             const std::string stream_url = finalize_stream_url(format, source);
@@ -165,7 +167,8 @@ std::string YtDl::download_audio(const std::string& url, const std::string& outp
     const std::filesystem::path output_directory = util::path_from_utf8(output_dir);
     std::filesystem::create_directories(output_directory);
     const std::string filename = util::sanitize_filename(info.title);
-    const std::filesystem::path input_path = output_directory / util::path_from_utf8(filename + ".webm");
+    const std::filesystem::path input_path =
+        output_directory / util::path_from_utf8(filename + "." + stream_ext);
     const std::string output_path = util::path_to_utf8(input_path);
 
     std::ofstream file(input_path, std::ios::binary);

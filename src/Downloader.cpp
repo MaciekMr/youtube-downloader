@@ -113,7 +113,9 @@ bool format_has_audio(const std::string& type) {
     return type.find("mp4a") != std::string::npos
         || type.find("opus") != std::string::npos
         || type.find("vorbis") != std::string::npos
-        || type.find("aac") != std::string::npos;
+        || type.find("aac") != std::string::npos
+        || type.find("ac-3") != std::string::npos
+        || type.find("ec-3") != std::string::npos;
 }
 
 } // namespace

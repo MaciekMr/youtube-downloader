@@ -1,4 +1,5 @@
 #include "Downloader.hpp"
+#include "yt-dlp/AudioConverter.hpp"
 #include "yt-dlp/SolverSelfTest.hpp"
 #include "yt-dlp/YtDl.hpp"
 #include "yt-dlp/VideoConverter.hpp"
@@ -24,11 +25,13 @@ void print_usage(const char* program) {
                  " [--format mp3|m4a|aac|opus|flac|wav]"
                  " [--bitrate 192k] [--output <folder>] [--mode local|invidious|direct]"
                  " [--yt-dlp <path>] [--ffmpeg <path>] [--instance <URL>]"
+                 " [--extract-audio mp3|m4a|aac|opus|flac|wav]"
                  " [--cookies <plik cookies.txt>] [--cookies-from-browser <przegladarka>]\n"
               << "Samokontrola solvera JS (tryb direct): " << program << " --check-solver\n"
               << "Tryby: invidious (domyślny), local (yt-dlp), direct (własna implementacja)\n"
               << "Domyslnie pobierane jest audio; --video zapisuje MP4/HEVC (hevc_nvenc, awaryjnie libx265).\n"
               << "Przy --video rozdzielczosc domyslnie best; --bitrate ustawia bitrate audio AAC.\n"
+              << "--extract-audio <format> wyodrębnia audio (ffmpeg) z pobranego pliku mp4.\n"
               << "Przyklad: " << program
               << " --url \"https://youtu.be/ID\" --format mp3 --bitrate 192k\n"
               << "Wideo: " << program
@@ -67,6 +70,21 @@ std::string video_output_path(const std::string& output_directory, const std::st
     return ytdl::util::path_to_utf8(directory / ytdl::util::path_from_utf8(filename));
 }
 
+// Wyodrębnia ścieżkę audio z gotowego pliku mp4 (ffmpeg na pliku lokalnym,
+// bez drugiego pobierania ze źródła). Zwraca ścieżkę zapisanego pliku audio.
+std::string extract_audio_from_video(const std::string& mp4_path, const std::string& output,
+                                     const std::string& format, const std::string& bitrate,
+                                     const std::string& ffmpeg_path) {
+    const std::filesystem::path mp4 = ytdl::util::path_from_utf8(mp4_path);
+    const std::string audio_name = ytdl::util::path_to_utf8(mp4.stem()) + "." + format;
+    const std::string audio_path = ytdl::util::path_to_utf8(
+        ytdl::util::path_from_utf8(output) / ytdl::util::path_from_utf8(audio_name));
+    std::cout << "Wyodrębnianie audio (" << format << ") z pliku mp4...\n";
+    ytdl::AudioConverter(ffmpeg_path.empty() ? "ffmpeg" : ffmpeg_path)
+        .convert(mp4_path, audio_path, format, bitrate);
+    return audio_path;
+}
+
 static int run_application(int argc, char** argv) {
     if (argc == 1) {
         return ytdl::gui::run();
@@ -74,6 +92,7 @@ static int run_application(int argc, char** argv) {
     std::string url;
     std::string format = "mp3";
     std::string bitrate = "192k";
+    std::string extract_audio_format;
     std::string output = "downloads";
     std::string instance = "https://yewtu.be";
     std::string mode = "invidious"; // invidious, local, direct
@@ -93,6 +112,7 @@ static int run_application(int argc, char** argv) {
         if ((arg == "--url" || arg == "-u") && i + 1 < argc) url = argv[++i];
         else if ((arg == "--format" || arg == "-f") && i + 1 < argc) format = argv[++i];
         else if ((arg == "--bitrate" || arg == "-b") && i + 1 < argc) bitrate = argv[++i];
+        else if (arg == "--extract-audio" && i + 1 < argc) extract_audio_format = argv[++i];
         else if ((arg == "--output" || arg == "-o") && i + 1 < argc) output = argv[++i];
         else if (arg == "--video") video_mode = true;
         else if (arg == "--resolution" && i + 1 < argc) {
@@ -146,6 +166,17 @@ static int run_application(int argc, char** argv) {
         std::cerr << "Nieprawidlowy format. Dostepne: mp3, m4a, aac, opus, flac, wav\n";
         return 1;
     }
+    if (!extract_audio_format.empty()) {
+        if (!video_mode) {
+            std::cerr << "--extract-audio wymaga opcji --video\n";
+            return 1;
+        }
+        if (!formats.contains(extract_audio_format)) {
+            std::cerr << "Nieprawidlowy format --extract-audio. "
+                         "Dostepne: mp3, m4a, aac, opus, flac, wav\n";
+            return 1;
+        }
+    }
 
     try {
         ytdl::Downloader downloader(instance);
@@ -182,6 +213,10 @@ static int run_application(int argc, char** argv) {
                     std::cout << "Konwersja do MP4/HEVC (NVENC, awaryjnie libx265)...\n";
                     ytdl::VideoConverter(ffmpeg_path.empty() ? "ffmpeg" : ffmpeg_path)
                         .convert(source_path, "", final_path, false, bitrate);
+                    if (!extract_audio_format.empty()) {
+                        extract_audio_from_video(final_path, output, extract_audio_format,
+                                                 bitrate, ffmpeg_path);
+                    }
                     std::error_code remove_error;
                     std::filesystem::remove(ytdl::util::path_from_utf8(source_path), remove_error);
                 }
@@ -201,6 +236,10 @@ static int run_application(int argc, char** argv) {
                 final_path = video_output_path(output, downloaded.title);
                 std::cout << "Konwersja do MP4/HEVC (NVENC, awaryjnie libx265)...\n";
                 dl.convert_video(downloaded.video_path, downloaded.audio_path, final_path, bitrate);
+                if (!extract_audio_format.empty()) {
+                    extract_audio_from_video(final_path, output, extract_audio_format,
+                                             bitrate, ffmpeg_path);
+                }
                 std::error_code remove_error;
                 std::filesystem::remove(ytdl::util::path_from_utf8(downloaded.video_path), remove_error);
                 if (!downloaded.audio_path.empty()) {
@@ -228,6 +267,10 @@ static int run_application(int argc, char** argv) {
                 std::cout << "Konwersja do MP4/HEVC (NVENC, awaryjnie libx265)...\n";
                 ytdl::VideoConverter(ffmpeg_path.empty() ? "ffmpeg" : ffmpeg_path)
                     .convert(track.video_url, track.audio_url, final_path, true, bitrate);
+                if (!extract_audio_format.empty()) {
+                    extract_audio_from_video(final_path, output, extract_audio_format,
+                                             bitrate, ffmpeg_path);
+                }
                 status = 0;
             } else {
                 std::cout << "Wyszukiwanie strumienia audio...\n";
