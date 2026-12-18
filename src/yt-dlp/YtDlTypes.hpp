@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 
 namespace ytdl {
@@ -36,6 +37,22 @@ struct DownloadedVideo {
     std::string title;
     std::string video_path;
     std::string audio_path;
+};
+
+// Stream URLs ready for direct playback (the web server / TV player), with the
+// challenges already applied. `user_agent` must be the one sent with the
+// requests - googlevideo validates the client from the `c=` parameter.
+struct PlayableStreams {
+    std::string title;
+    std::string video_url;
+    std::string video_mime;       // e.g. "video/mp4"
+    std::string video_ext;
+    std::optional<AudioFormat> audio;   // absent for video-only sources
+    // Resolved URL of the audio stream (empty when the video stream already
+    // contains audio, or when there is no separate audio stream at all).
+    std::string audio_url;
+    std::string user_agent;
+    std::string source_label;
 };
 
 } // namespace ytdl

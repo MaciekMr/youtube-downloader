@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\63907b744a68a4d654948e3d48eef1b0\nlohmann_json-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\80454093d5b0f9c9f8bfd099e96d8abc\nlohmann_json-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\f7628bcc2af2783773bea86a37a009f1\nlohmann_json-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\nlohmann_json-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1A1F62E1-1B18-3B89-8EDE-E41687D5A568}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

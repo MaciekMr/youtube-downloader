@@ -1,0 +1,10 @@
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SRC\CMAKELISTS.TXT
+setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

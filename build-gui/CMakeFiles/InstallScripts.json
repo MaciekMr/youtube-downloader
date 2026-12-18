@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/Projects/youtube-downloader/build-gui/cmake_install.cmake",
+		"E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-build/cmake_install.cmake",
+		"E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

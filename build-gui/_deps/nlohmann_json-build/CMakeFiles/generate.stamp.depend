@@ -1,0 +1,10 @@
+# CMake generation dependency list for this directory.
+E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-src/CMakeLists.txt
+E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-src/cmake/config.cmake.in
+E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-src/cmake/nlohmann_jsonConfigVersion.cmake.in
+E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-src/cmake/pkg-config.pc.in
+E:/Tools/cmake/share/cmake-4.5/Modules/CMakePackageConfigHelpers.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/shared_internal_commands.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/GNUInstallDirs.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/WriteBasicConfigVersionFile.cmake

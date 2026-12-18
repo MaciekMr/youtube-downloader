@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "yt_dlp.dir\\Release\\YtDl.obj",
+            "outputs": [
+                "yt_dlp.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

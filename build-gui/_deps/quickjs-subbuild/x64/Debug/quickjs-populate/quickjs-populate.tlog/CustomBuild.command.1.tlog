@@ -1,0 +1,152 @@
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-MKDIR.RULE
+setlocal
+E:\Tools\cmake\bin\cmake.exe -Dcfgdir=/Debug -P E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/tmp/quickjs-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-DOWNLOAD.RULE
+setlocal
+cd E:\Projects\youtube-downloader\build-gui\_deps
+if %errorlevel% neq 0 goto :cmEnd
+E:
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/download-quickjs-populate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/verify-quickjs-populate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/extract-quickjs-populate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-UPDATE.RULE
+setlocal
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-update
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-PATCH.RULE
+setlocal
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-CONFIGURE.RULE
+setlocal
+cd E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build
+if %errorlevel% neq 0 goto :cmEnd
+E:
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-BUILD.RULE
+setlocal
+cd E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build
+if %errorlevel% neq 0 goto :cmEnd
+E:
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-INSTALL.RULE
+setlocal
+cd E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build
+if %errorlevel% neq 0 goto :cmEnd
+E:
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\57592A6B8E4FA15C95A0C3901E5375C9\QUICKJS-POPULATE-TEST.RULE
+setlocal
+cd E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build
+if %errorlevel% neq 0 goto :cmEnd
+E:
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\1031A4BA03D0A4A19E99A4CF1B5C68A3\QUICKJS-POPULATE-COMPLETE.RULE
+setlocal
+E:\Tools\cmake\bin\cmake.exe -E make_directory E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/Debug/quickjs-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+E:\Tools\cmake\bin\cmake.exe -E touch E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/src/quickjs-populate-stamp/Debug/quickjs-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\7FFF0878ABB0E7F8BAF12C082BB1B104\QUICKJS-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKELISTS.TXT
+setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild -BE:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

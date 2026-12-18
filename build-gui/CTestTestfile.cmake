@@ -1,0 +1,38 @@
+# CMake generated Testfile for 
+# Source directory: E:/Projects/youtube-downloader
+# Build directory: E:/Projects/youtube-downloader/build-gui
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+if(CTEST_CONFIGURATION_TYPE MATCHES "^([Dd][Ee][Bb][Uu][Gg])$")
+  add_test("downloader_tests" "E:/Projects/youtube-downloader/build-gui/Debug/downloader_tests.exe")
+  set_tests_properties("downloader_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/Debug/downloader_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;205;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+  add_test("downloader_tests" "E:/Projects/youtube-downloader/build-gui/Release/downloader_tests.exe")
+  set_tests_properties("downloader_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/Release/downloader_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;205;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Mm][Ii][Nn][Ss][Ii][Zz][Ee][Rr][Ee][Ll])$")
+  add_test("downloader_tests" "E:/Projects/youtube-downloader/build-gui/MinSizeRel/downloader_tests.exe")
+  set_tests_properties("downloader_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/MinSizeRel/downloader_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;205;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Rr][Ee][Ll][Ww][Ii][Tt][Hh][Dd][Ee][Bb][Ii][Nn][Ff][Oo])$")
+  add_test("downloader_tests" "E:/Projects/youtube-downloader/build-gui/RelWithDebInfo/downloader_tests.exe")
+  set_tests_properties("downloader_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/RelWithDebInfo/downloader_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;205;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+else()
+  add_test("downloader_tests" NOT_AVAILABLE)
+endif()
+if(CTEST_CONFIGURATION_TYPE MATCHES "^([Dd][Ee][Bb][Uu][Gg])$")
+  add_test("ytdl_tests" "E:/Projects/youtube-downloader/build-gui/Debug/ytdl_tests.exe")
+  set_tests_properties("ytdl_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/Debug/ytdl_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;210;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+  add_test("ytdl_tests" "E:/Projects/youtube-downloader/build-gui/Release/ytdl_tests.exe")
+  set_tests_properties("ytdl_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/Release/ytdl_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;210;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Mm][Ii][Nn][Ss][Ii][Zz][Ee][Rr][Ee][Ll])$")
+  add_test("ytdl_tests" "E:/Projects/youtube-downloader/build-gui/MinSizeRel/ytdl_tests.exe")
+  set_tests_properties("ytdl_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/MinSizeRel/ytdl_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;210;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+elseif(CTEST_CONFIGURATION_TYPE MATCHES "^([Rr][Ee][Ll][Ww][Ii][Tt][Hh][Dd][Ee][Bb][Ii][Nn][Ff][Oo])$")
+  add_test("ytdl_tests" "E:/Projects/youtube-downloader/build-gui/RelWithDebInfo/ytdl_tests.exe")
+  set_tests_properties("ytdl_tests" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "E:/Projects/youtube-downloader/build-gui/RelWithDebInfo/ytdl_tests.exe" _BACKTRACE_TRIPLES "E:/Projects/youtube-downloader/CMakeLists.txt;210;add_test;E:/Projects/youtube-downloader/CMakeLists.txt;0;")
+else()
+  add_test("ytdl_tests" NOT_AVAILABLE)
+endif()
+subdirs("_deps/nlohmann_json-build")
+subdirs("_deps/quickjs-build")

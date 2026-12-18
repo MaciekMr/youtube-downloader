@@ -3,12 +3,20 @@
 #include "yt-dlp/YtDl.hpp"
 #include "yt-dlp/VideoConverter.hpp"
 #include "util/Text.hpp"
+#include "gui/Gui.hpp"
+#include "server/WebServer.hpp"
 
 #include <filesystem>
 #include <iostream>
 #include <optional>
 #include <string>
 #include <unordered_set>
+#ifdef YTDL_GUI_APPLICATION
+#define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
+#include <shellapi.h>
+#include <vector>
+#endif
 
 void print_usage(const char* program) {
     std::cout << "Uzycie: " << program
@@ -28,7 +36,11 @@ void print_usage(const char* program) {
               << "Direct: " << program
               << " --mode direct --url \"https://youtu.be/ID\" --format mp3\n"
               << "Filmy z ograniczeniem wieku (tryb local): podaj ciasteczka z przegladarki\n"
-              << "  --cookies-from-browser firefox (albo chrome, edge, ...) lub --cookies plik_cookies.txt\n";
+              << "  --cookies-from-browser firefox (albo chrome, edge, ...) lub --cookies plik_cookies.txt\n"
+              << "Odtwarzacz bez reklam na telewizorze: " << program
+              << " --serve [--port 8080]\n"
+              << "  Uruchamia wbudowany serwer z odtwarzaczem - otworz adres w przegladarce TV\n"
+              << "  (np. http://<ip-komputera>:8080/) i wklej link do YouTube albo ID wideo.\n";
 }
 
 std::string find_adjacent_tool(const char* argv0, const char* name) {
@@ -55,7 +67,10 @@ std::string video_output_path(const std::string& output_directory, const std::st
     return ytdl::util::path_to_utf8(directory / ytdl::util::path_from_utf8(filename));
 }
 
-int main(int argc, char** argv) {
+static int run_application(int argc, char** argv) {
+    if (argc == 1) {
+        return ytdl::gui::run();
+    }
     std::string url;
     std::string format = "mp3";
     std::string bitrate = "192k";
@@ -70,6 +85,8 @@ int main(int argc, char** argv) {
     bool video_mode = false;
     bool resolution_specified = false;
     bool check_solver = false;
+    bool serve = false;
+    int port = 8080;
 
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -89,6 +106,8 @@ int main(int argc, char** argv) {
         else if (arg == "--cookies" && i + 1 < argc) cookies_file = argv[++i];
         else if (arg == "--cookies-from-browser" && i + 1 < argc) cookies_browser = argv[++i];
         else if (arg == "--check-solver") check_solver = true;
+        else if (arg == "--serve") serve = true;
+        else if (arg == "--port" && i + 1 < argc) port = std::stoi(argv[++i]);
         else if (arg == "--help" || arg == "-h") { print_usage(argv[0]); return 0; }
         else { std::cerr << "Nieznany lub niekompletny parametr: " << arg << '\n'; print_usage(argv[0]); return 1; }
     }
@@ -102,6 +121,8 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
+
+    if (serve) return ytdl::server::run_web_server(port);
 
     if (url.empty()) { print_usage(argv[0]); return 1; }
 
@@ -230,3 +251,33 @@ int main(int argc, char** argv) {
         return 1;
     }
 }
+
+#ifdef YTDL_GUI_APPLICATION
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
+    int argc = 0;
+    LPWSTR* wide_argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (!wide_argv) return 1;
+
+    std::vector<std::string> arguments(static_cast<size_t>(argc));
+    std::vector<char*> argv(static_cast<size_t>(argc));
+    for (int i = 0; i < argc; ++i) {
+        const int size = WideCharToMultiByte(CP_UTF8, 0, wide_argv[i], -1,
+                                             nullptr, 0, nullptr, nullptr);
+        if (size <= 0) {
+            LocalFree(wide_argv);
+            return 1;
+        }
+        arguments[static_cast<size_t>(i)].resize(static_cast<size_t>(size), '\0');
+        WideCharToMultiByte(CP_UTF8, 0, wide_argv[i], -1,
+                            arguments[static_cast<size_t>(i)].data(), size,
+                            nullptr, nullptr);
+        argv[static_cast<size_t>(i)] = arguments[static_cast<size_t>(i)].data();
+    }
+    LocalFree(wide_argv);
+    return run_application(argc, argv.data());
+}
+#else
+int main(int argc, char** argv) {
+    return run_application(argc, argv);
+}
+#endif

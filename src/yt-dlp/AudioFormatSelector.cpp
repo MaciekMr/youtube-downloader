@@ -230,4 +230,35 @@ VideoFormat AudioFormatSelector::select_best_video(const std::string& player_jso
     return *best;
 }
 
+std::optional<VideoFormat> AudioFormatSelector::select_best_muxed(const std::string& player_json) {
+    json player_data;
+    try {
+            player_data = json::parse(player_json);
+    } catch (const json::exception& e) {
+            throw std::runtime_error(std::string("Błąd parsowania JSON: ") + e.what());
+    }
+
+    const auto streaming_it = player_data.find("streamingData");
+    if (streaming_it == player_data.end() || !streaming_it->is_object()) {
+            throw std::runtime_error("Brak streamingData w ytInitialPlayerResponse");
+    }
+
+    const VideoFormat* best = nullptr;
+    for (const char* list_name : {"formats", "adaptiveFormats"}) {
+            const auto list_it = streaming_it->find(list_name);
+            if (list_it == streaming_it->end() || !list_it->is_array()) continue;
+            for (const json& fmt : *list_it) {
+                try {
+                    SkipCounts skipped;
+                    auto candidate = parse_video_format(fmt, skipped);
+                    if (!candidate || !candidate->has_audio) continue;
+                    if (!best || better_video(*candidate, *best)) best = &*candidate;
+                } catch (const std::exception& e) {
+                    debug_log(std::string("skipping muxed format: ") + e.what());
+                }
+            }
+    }
+    return best ? std::optional<VideoFormat>(*best) : std::nullopt;
+}
+
 } // namespace ytdl

@@ -1,0 +1,11 @@
+E:\Projects\youtube-downloader\src\yt-dlp\YtDl.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\YtDl.obj
+E:\Projects\youtube-downloader\src\yt-dlp\YoutubeClient.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\YoutubeClient.obj
+E:\Projects\youtube-downloader\src\yt-dlp\PlayerResponseParser.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\PlayerResponseParser.obj
+E:\Projects\youtube-downloader\src\yt-dlp\AudioFormatSelector.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\AudioFormatSelector.obj
+E:\Projects\youtube-downloader\src\yt-dlp\AudioConverter.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\AudioConverter.obj
+E:\Projects\youtube-downloader\src\yt-dlp\VideoConverter.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\VideoConverter.obj
+E:\Projects\youtube-downloader\src\yt-dlp\UrlUtils.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\UrlUtils.obj
+E:\Projects\youtube-downloader\src\yt-dlp\ChallengeSolver.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\ChallengeSolver.obj
+E:\Projects\youtube-downloader\src\yt-dlp\PlayerJsLocator.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\PlayerJsLocator.obj
+E:\Projects\youtube-downloader\src\yt-dlp\StreamUrlResolver.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\StreamUrlResolver.obj
+E:\Projects\youtube-downloader\src\yt-dlp\SolverSelfTest.cpp;E:\Projects\youtube-downloader\build-gui\yt_dlp.dir\Release\SolverSelfTest.obj

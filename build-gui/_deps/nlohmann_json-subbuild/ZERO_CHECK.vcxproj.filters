@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\nlohmann_json-subbuild\CMakeFiles\f7628bcc2af2783773bea86a37a009f1\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1A1F62E1-1B18-3B89-8EDE-E41687D5A568}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

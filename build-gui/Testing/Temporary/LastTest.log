@@ -1,0 +1,48 @@
+Start testing: Dec 18 13:43 Central European Standard Time
+----------------------------------------------------------
+1/2 Testing: downloader_tests
+1/2 Test: downloader_tests
+Command: "E:/Projects/youtube-downloader/build-gui/Release/downloader_tests.exe"
+Directory: E:/Projects/youtube-downloader/build-gui
+"downloader_tests" start time: Dec 18 13:43 Central European Standard Time
+Output:
+----------------------------------------------------------
+Wszystkie testy przeszly.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"downloader_tests" end time: Dec 18 13:43 Central European Standard Time
+"downloader_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: ytdl_tests
+2/2 Test: ytdl_tests
+Command: "E:/Projects/youtube-downloader/build-gui/Release/ytdl_tests.exe"
+Directory: E:/Projects/youtube-downloader/build-gui
+"ytdl_tests" start time: Dec 18 13:43 Central European Standard Time
+Output:
+----------------------------------------------------------
+Debug: player_data contains streamingData: yes
+Debug: adaptiveFormats array size: 4
+Debug: pominiete formaty: bez URL 1, nie-audio 1
+Debug: player_data contains streamingData: yes
+Debug: adaptiveFormats array size: 1
+Debug: pominiete formaty: bez URL 0, nie-audio 0
+Debug: player_data contains streamingData: yes
+Debug: adaptiveFormats array size: 1
+Debug: pominiete formaty: bez URL 1, nie-audio 0
+Debug: player_data contains streamingData: no
+Debug: rozwiazywanie wyzwan JS (QuickJS): n=1, sig=0, odtwarzacz 0 KB
+Debug: rozwiazywanie wyzwan JS (QuickJS): n=1, sig=0, odtwarzacz 0 KB
+solver error on a non-player script: Solver JS: unexpected structure
+Wszystkie testy przeszly.
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"ytdl_tests" end time: Dec 18 13:43 Central European Standard Time
+"ytdl_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 18 13:43 Central European Standard Time

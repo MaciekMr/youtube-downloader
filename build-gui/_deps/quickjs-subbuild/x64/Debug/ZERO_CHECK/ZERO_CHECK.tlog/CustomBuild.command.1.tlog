@@ -1,0 +1,10 @@
+^E:\PROJECTS\YOUTUBE-DOWNLOADER\BUILD-GUI\_DEPS\QUICKJS-SUBBUILD\CMAKEFILES\7FFF0878ABB0E7F8BAF12C082BB1B104\GENERATE.STAMP.RULE
+setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild -BE:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

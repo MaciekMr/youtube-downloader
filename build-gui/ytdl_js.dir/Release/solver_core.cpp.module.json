@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "ytdl_js.dir\\Release\\solver_core.obj",
+            "outputs": [
+                "ytdl_js.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/quickjs-populate"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/7fff0878abb0e7f8baf12c082bb1b104/quickjs-populate.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/1031a4ba03d0a4a19e99a4cf1b5c68a3/quickjs-populate-complete.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-build.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-configure.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-download.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-install.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-mkdir.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-patch.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-test.rule"
+		},
+		{
+			"file" : "E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/57592a6b8e4fa15c95a0c3901e5375c9/quickjs-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"quickjs-populate"
+		],
+		"name" : "quickjs-populate"
+	}
+}

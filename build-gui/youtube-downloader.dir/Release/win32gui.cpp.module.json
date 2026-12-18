@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "youtube-downloader.dir\\Release\\Win32Gui.obj",
+            "outputs": [
+                "youtube-downloader.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

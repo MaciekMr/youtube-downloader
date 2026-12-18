@@ -231,6 +231,62 @@ DownloadedVideo YtDl::download_video(const std::string& url, const std::string& 
     throw std::runtime_error("Pobieranie wideo nieudane (" + last_error + ")");
 }
 
+PlayableStreams YtDl::resolve_playable_streams(const std::string& url) const {
+    const WatchPage page = load_watch_page(url);
+    const VideoInfo info = PlayerResponseParser::parse_video_info(page.player_json);
+
+    std::string last_error = "brak zrodel";
+    for (const PlayerSource& source : player_sources(page, info.id)) {
+        try {
+            const std::string player_json = source.load_json();
+            VideoFormat video = AudioFormatSelector::select_best_video(player_json, std::nullopt);
+            // Direct playback (the web player) feeds a single `<video>` element,
+            // so prefer a muxed format that already contains audio over a
+            // video-only + audio pair that would need client-side muxing.
+            if (!video.has_audio) {
+                if (const auto muxed = AudioFormatSelector::select_best_muxed(player_json)) {
+                    debug_log(source.label + ": preferencja strumienia muxed (itag "
+                              + muxed->itag + ")");
+                    video = *muxed;
+                }
+            }
+            std::optional<AudioFormat> audio;
+            if (!video.has_audio) {
+                try {
+                    audio = AudioFormatSelector::select_best(player_json);
+                } catch (const std::exception&) {
+                    if (!video.has_audio) throw;
+                }
+                // A source without audio would play silent - prefer the next one.
+                if (!audio) {
+                    last_error = source.label + ": brak strumienia audio";
+                    debug_log(last_error);
+                    continue;
+                }
+            }
+
+            const std::string video_url = finalize_stream_url(video, source);
+            debug_log(source.label + ": odtwarzalne strumienie - wideo itag " + video.itag
+                      + (audio ? (", audio itag " + audio->itag) : std::string(" (muxed)")));
+
+            PlayableStreams streams;
+            streams.title = info.title;
+            streams.video_url = std::move(video_url);
+            streams.video_mime = video.mimeType;
+            streams.video_ext = std::move(video.ext);
+            streams.audio = std::move(audio);
+            streams.audio_url = streams.audio ? finalize_stream_url(*streams.audio, source) : std::string();
+            streams.user_agent = source.user_agent;
+            streams.source_label = source.label;
+            return streams;
+        } catch (const std::exception& e) {
+            last_error = e.what();
+            debug_log(source.label + ": " + last_error);
+        }
+    }
+    throw std::runtime_error("Nie udalo sie wybrac strumieni (" + last_error + ")");
+}
+
 std::string YtDl::convert_audio(const std::string& input_path,
                                 const std::string& output_path,
                                 const std::string& format,

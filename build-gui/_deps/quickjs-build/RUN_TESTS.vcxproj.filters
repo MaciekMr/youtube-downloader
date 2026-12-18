@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\CMakeFiles\2de123a4687bae4261b6e2c002f8f76a\RUN_TESTS_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2B5F208B-49E8-3EF1-AA65-0343C9AC02BE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

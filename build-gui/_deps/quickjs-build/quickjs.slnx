@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="api-test.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0bbe2d0a-d946-39a3-91d2-c965a7877f1c">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+		<BuildDependency Project="qjs-libc.vcxproj"/>
+	</Project>
+	<Project Path="function_source.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9d1dcf0a-1728-324e-ae20-48209f992463">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+		<BuildDependency Project="qjs-libc.vcxproj"/>
+	</Project>
+	<Project Path="lre-test.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="401be086-ff46-325c-9ae9-d29c2aa330fe">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="qjs.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e4d712f3-6a23-330a-a191-c9d7dc916b85">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="qjs-libc.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6c95c524-6c37-353d-ab96-f6925208787e">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+	</Project>
+	<Project Path="qjs_exe.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e2bb1f4b-c095-3285-a67b-43ccd99ac6dd">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+		<BuildDependency Project="qjs-libc.vcxproj"/>
+	</Project>
+	<Project Path="qjsc.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="acdc1fbc-9958-33a7-8fb7-8d8c09408780">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+		<BuildDependency Project="qjs-libc.vcxproj"/>
+	</Project>
+	<Project Path="run-test262.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="21d272aa-2166-300b-a43a-6696ae4daf21">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="qjs.vcxproj"/>
+		<BuildDependency Project="qjs-libc.vcxproj"/>
+	</Project>
+	<Project Path="unicode_gen.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7f077b5e-ab65-3a6e-9e66-ce33cbbab32f">
+		<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Folder Name="/CMakePredefinedTargets/">
+		<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c9feb236-128e-3ec2-918b-1c58d43a381e" DefaultStartup="true">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="api-test.vcxproj"/>
+			<BuildDependency Project="function_source.vcxproj"/>
+			<BuildDependency Project="lre-test.vcxproj"/>
+			<BuildDependency Project="qjs.vcxproj"/>
+			<BuildDependency Project="qjs-libc.vcxproj"/>
+			<BuildDependency Project="qjs_exe.vcxproj"/>
+			<BuildDependency Project="qjsc.vcxproj"/>
+			<BuildDependency Project="run-test262.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e9e6937f-2139-34ec-8aa2-876b5c8c9d4e">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="../../ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fd711fa7-cd26-3660-848a-3114c2c166a3"/>
+	</Folder>
+</Solution>

@@ -11,6 +11,37 @@ if(MSVC)
 endif()
 
 set(YTDL_TOOLS_DIR "" CACHE PATH "Folder z yt-dlp.exe, ffmpeg.exe i ffprobe.exe")
+set(YTDL_GUI_BACKEND "auto" CACHE STRING "GUI backend: auto, qt, win32 lub console")
+set_property(CACHE YTDL_GUI_BACKEND PROPERTY STRINGS auto qt win32 console)
+
+set(YTDL_USE_QT OFF)
+set(YTDL_USE_WIN32_GUI OFF)
+set(YTDL_QT_TARGET "")
+
+if(YTDL_GUI_BACKEND STREQUAL "qt" OR YTDL_GUI_BACKEND STREQUAL "auto")
+    find_package(Qt6 QUIET COMPONENTS Widgets)
+    if(Qt6_FOUND)
+        set(YTDL_USE_QT ON)
+        set(YTDL_QT_TARGET Qt6::Widgets)
+    else()
+        find_package(Qt5 QUIET COMPONENTS Widgets)
+        if(Qt5_FOUND)
+            set(YTDL_USE_QT ON)
+            set(YTDL_QT_TARGET Qt5::Widgets)
+        endif()
+    endif()
+endif()
+
+if(YTDL_GUI_BACKEND STREQUAL "qt" AND NOT YTDL_USE_QT)
+    message(FATAL_ERROR "Wybrano YTDL_GUI_BACKEND=qt, ale nie znaleziono Qt5 ani Qt6.")
+endif()
+
+if(NOT YTDL_USE_QT)
+    if(YTDL_GUI_BACKEND STREQUAL "win32"
+       OR (YTDL_GUI_BACKEND STREQUAL "auto" AND WIN32))
+        set(YTDL_USE_WIN32_GUI ON)
+    endif()
+endif()
 
 include(FetchContent)
 FetchContent_Declare(
@@ -30,7 +61,18 @@ FetchContent_Declare(
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     EXCLUDE_FROM_ALL
 )
-FetchContent_MakeAvailable(nlohmann_json quickjs)
+# cpp-httplib - the small HTTP server for the TV web player ("--serve").
+FetchContent_Declare(
+    httplib
+    URL https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.72.0.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+# Only the library is needed; skip httplib's own tests/examples.
+set(HTTPLIB_COMPILE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_BUILD_TEST OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(nlohmann_json quickjs httplib)
 
 # --- Boost (header-only: Beast + Asio) ---------------------------------------
 if(WIN32)
@@ -113,14 +155,48 @@ target_include_directories(yt_dlp PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/yt-dlp)
 target_link_libraries(yt_dlp PUBLIC nlohmann_json::nlohmann_json http_client ytdl_util ytdl_js)
 
 # Invidious / yt-dlp modes
+# TV web player: HTTP server (cpp-httplib) + the embedded player page.
+embed_text_file("${CMAKE_CURRENT_SOURCE_DIR}/src/server/player.html"
+                "${YTDL_EMBED_DIR}/player_html.cpp" player_html)
+
+add_library(ytdl_server STATIC
+    src/server/WebServer.cpp
+    "${YTDL_EMBED_DIR}/player_html.cpp"
+)
+target_include_directories(ytdl_server PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(ytdl_server PUBLIC yt_dlp httplib::httplib)
+
 add_library(youtube_downloader STATIC
     src/Downloader.cpp
 )
 target_include_directories(youtube_downloader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(youtube_downloader PUBLIC nlohmann_json::nlohmann_json http_client yt_dlp ytdl_util)
 
-add_executable(youtube-downloader src/main.cpp)
-target_link_libraries(youtube-downloader PRIVATE youtube_downloader)
+if(YTDL_USE_QT OR YTDL_USE_WIN32_GUI)
+    add_executable(youtube-downloader WIN32 src/main.cpp src/gui/Gui.hpp)
+    target_compile_definitions(youtube-downloader PRIVATE YTDL_GUI_APPLICATION)
+else()
+    add_executable(youtube-downloader src/main.cpp src/gui/Gui.hpp)
+endif()
+target_link_libraries(youtube-downloader PRIVATE youtube_downloader ytdl_server)
+
+if(YTDL_USE_QT)
+    target_sources(youtube-downloader PRIVATE src/gui/QtGui.cpp)
+    target_compile_definitions(youtube-downloader PRIVATE YTDL_GUI_QT)
+    target_link_libraries(youtube-downloader PRIVATE ${YTDL_QT_TARGET})
+    if(Qt6_FOUND)
+        set(CMAKE_AUTOMOC ON)
+    endif()
+    message(STATUS "GUI: Qt (${YTDL_QT_TARGET})")
+elseif(YTDL_USE_WIN32_GUI)
+    target_sources(youtube-downloader PRIVATE src/gui/Win32Gui.cpp)
+    target_compile_definitions(youtube-downloader PRIVATE YTDL_GUI_WIN32)
+    target_link_libraries(youtube-downloader PRIVATE comctl32)
+    message(STATUS "GUI: Win32")
+else()
+    target_sources(youtube-downloader PRIVATE src/gui/GuiConsole.cpp)
+    message(STATUS "GUI: niedostepne dla tej konfiguracji (tryb CLI)")
+endif()
 
 if(YTDL_TOOLS_DIR)
     if(NOT IS_DIRECTORY "${YTDL_TOOLS_DIR}")

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="downloader_tests.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="ddaf288c-1659-3a8f-8189-e0e6a8fb2dcd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="http_client.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+		<BuildDependency Project="youtube_downloader.vcxproj"/>
+		<BuildDependency Project="yt_dlp.vcxproj"/>
+		<BuildDependency Project="ytdl_js.vcxproj"/>
+		<BuildDependency Project="ytdl_util.vcxproj"/>
+	</Project>
+	<Project Path="http_client.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d8928506-7402-3f1e-bd86-9844530a1011">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="_deps/quickjs-build/qjs.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e4d712f3-6a23-330a-a191-c9d7dc916b85">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="youtube-downloader.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a17ad43b-ee03-3f1f-92b5-a37184015d47">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="http_client.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+		<BuildDependency Project="youtube_downloader.vcxproj"/>
+		<BuildDependency Project="yt_dlp.vcxproj"/>
+		<BuildDependency Project="ytdl_js.vcxproj"/>
+		<BuildDependency Project="ytdl_util.vcxproj"/>
+	</Project>
+	<Project Path="youtube_downloader.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="95121c16-e3f4-31e8-aa75-e5da89aa14f1">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="http_client.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+		<BuildDependency Project="yt_dlp.vcxproj"/>
+		<BuildDependency Project="ytdl_js.vcxproj"/>
+		<BuildDependency Project="ytdl_util.vcxproj"/>
+	</Project>
+	<Project Path="yt_dlp.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0189e884-f317-38d9-84a4-84fc8154c91f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="http_client.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+		<BuildDependency Project="ytdl_js.vcxproj"/>
+		<BuildDependency Project="ytdl_util.vcxproj"/>
+	</Project>
+	<Project Path="ytdl_js.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cf97b054-d1c6-3fc9-9629-8d6996aa935b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+	</Project>
+	<Project Path="ytdl_tests.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="48e11517-17db-332a-bd5a-7f792a195021">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="http_client.vcxproj"/>
+		<BuildDependency Project="_deps/quickjs-build/qjs.vcxproj"/>
+		<BuildDependency Project="youtube_downloader.vcxproj"/>
+		<BuildDependency Project="yt_dlp.vcxproj"/>
+		<BuildDependency Project="ytdl_js.vcxproj"/>
+		<BuildDependency Project="ytdl_util.vcxproj"/>
+	</Project>
+	<Project Path="ytdl_util.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0f84266c-2004-3258-8b90-1223e11baa2d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Folder Name="/CMakePredefinedTargets/">
+		<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c9feb236-128e-3ec2-918b-1c58d43a381e" DefaultStartup="true">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="downloader_tests.vcxproj"/>
+			<BuildDependency Project="http_client.vcxproj"/>
+			<BuildDependency Project="youtube-downloader.vcxproj"/>
+			<BuildDependency Project="youtube_downloader.vcxproj"/>
+			<BuildDependency Project="yt_dlp.vcxproj"/>
+			<BuildDependency Project="ytdl_js.vcxproj"/>
+			<BuildDependency Project="ytdl_tests.vcxproj"/>
+			<BuildDependency Project="ytdl_util.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e9e6937f-2139-34ec-8aa2-876b5c8c9d4e">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fd711fa7-cd26-3660-848a-3114c2c166a3"/>
+	</Folder>
+	<Folder Name="/CTestDashboardTargets/">
+		<Project Path="Continuous.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="17b8c5b5-0125-3d3d-9bb0-c429ff9fb39a">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="Experimental.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6554d6ec-7ed6-3a75-a947-cdb284a701ec">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="Nightly.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6f908069-4518-3679-a9fa-5751ba29b1c9">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+		<Project Path="NightlyMemoryCheck.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7673d8c6-386e-3bed-b652-359258bb7c30">
+			<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+			<Build Solution="MinSizeRel|*" Project="false"/>
+			<Build Solution="RelWithDebInfo|*" Project="false"/>
+		</Project>
+	</Folder>
+</Solution>

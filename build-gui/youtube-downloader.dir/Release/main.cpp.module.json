@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "youtube-downloader.dir\\Release\\main.obj",
+            "outputs": [
+                "youtube-downloader.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

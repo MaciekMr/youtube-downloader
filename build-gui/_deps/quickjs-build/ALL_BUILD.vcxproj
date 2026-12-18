@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C9FEB236-128E-3EC2-918B-1C58D43A381E}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ALL_BUILD</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\ZERO_CHECK.vcxproj">
+      <Project>{FD711FA7-CD26-3660-848A-3114C2C166A3}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\api-test.vcxproj">
+      <Project>{0BBE2D0A-D946-39A3-91D2-C965A7877F1C}</Project>
+      <Name>api-test</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\function_source.vcxproj">
+      <Project>{9D1DCF0A-1728-324E-AE20-48209F992463}</Project>
+      <Name>function_source</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\lre-test.vcxproj">
+      <Project>{401BE086-FF46-325C-9AE9-D29C2AA330FE}</Project>
+      <Name>lre-test</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjs.vcxproj">
+      <Project>{E4D712F3-6A23-330A-A191-C9D7DC916B85}</Project>
+      <Name>qjs</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjs-libc.vcxproj">
+      <Project>{6C95C524-6C37-353D-AB96-F6925208787E}</Project>
+      <Name>qjs-libc</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjs_exe.vcxproj">
+      <Project>{E2BB1F4B-C095-3285-A67B-43CCD99AC6DD}</Project>
+      <Name>qjs_exe</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjsc.vcxproj">
+      <Project>{ACDC1FBC-9958-33A7-8FB7-8D8C09408780}</Project>
+      <Name>qjsc</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\run-test262.vcxproj">
+      <Project>{21D272AA-2166-300B-A43A-6696AE4DAF21}</Project>
+      <Name>run-test262</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

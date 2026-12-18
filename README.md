@@ -21,6 +21,22 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
+Uruchomienie programu bez argumentów otwiera okno GUI:
+
+```powershell
+.\build\Release\youtube-downloader.exe
+```
+
+CMake domyślnie szuka Qt. Gdy Qt5/Qt6 jest zainstalowane, budowana jest wersja Qt.
+Na Windowsie bez Qt używany jest natywny interfejs Win32. Backend można też
+wybrać jawnie:
+
+```powershell
+cmake -S . -B build-qt -DYTDL_GUI_BACKEND=qt
+cmake -S . -B build-win32 -DYTDL_GUI_BACKEND=win32
+cmake -S . -B build-cli -DYTDL_GUI_BACKEND=console
+```
+
 ## Użycie
 
 ```powershell

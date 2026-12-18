@@ -1,0 +1,20 @@
+# CMake generation dependency list for this directory.
+E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeFiles/4.5.1/CMakeSystem.cmake
+E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/CMakeLists.txt
+E:/Projects/youtube-downloader/build-gui/_deps/quickjs-subbuild/quickjs-populate-prefix/tmp/quickjs-populate-mkdirs.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/CMakeGenericSystem.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/CMakeInitializeConfigs.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/CMakeSystemSpecificInformation.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/CMakeSystemSpecificInitialize.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/PatchInfo.txt.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/RepositoryInfo.txt.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/UpdateInfo.txt.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/cfgcmd.txt.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/download.cmake.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/extractfile.cmake.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/mkdirs.cmake.in
+E:/Tools/cmake/share/cmake-4.5/Modules/ExternalProject/shared_internal_commands.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/Platform/Windows-Initialize.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/Platform/Windows.cmake
+E:/Tools/cmake/share/cmake-4.5/Modules/Platform/WindowsPaths.cmake

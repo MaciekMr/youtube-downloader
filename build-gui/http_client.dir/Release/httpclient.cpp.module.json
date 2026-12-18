@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "http_client.dir\\Release\\HttpClient.obj",
+            "outputs": [
+                "http_client.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

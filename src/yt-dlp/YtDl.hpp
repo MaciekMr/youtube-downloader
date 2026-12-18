@@ -36,6 +36,11 @@ public:
     std::string download_audio(const std::string& url, const std::string& output_dir) const;
     DownloadedVideo download_video(const std::string& url, const std::string& output_dir,
                                    std::optional<int> max_height = std::nullopt) const;
+
+    // Resolve direct, ad-free stream URLs for a video (no downloading).
+    // Tries the same sources as download_video and returns the first source
+    // whose video format has audio. Throws if none succeeds.
+    PlayableStreams resolve_playable_streams(const std::string& video_url) const;
     std::string convert_audio(const std::string& input_path,
                               const std::string& output_path,
                               const std::string& format,

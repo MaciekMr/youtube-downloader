@@ -19,6 +19,11 @@ public:
     // stream is returned.
     static VideoFormat select_best_video(const std::string& player_json,
                                          std::optional<int> max_height = std::nullopt);
+
+    // Selects the best video stream that already contains audio (a muxed,
+    // progressive format), so a single stream plays video and sound. Empty
+    // when the player response only offers video-only + audio pairs.
+    static std::optional<VideoFormat> select_best_muxed(const std::string& player_json);
 };
 
 } // namespace ytdl

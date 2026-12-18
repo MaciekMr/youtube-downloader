@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/Projects/youtube-downloader/build-gui/_deps/nlohmann_json-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

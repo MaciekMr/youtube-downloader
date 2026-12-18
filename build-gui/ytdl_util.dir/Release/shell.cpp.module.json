@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "ytdl_util.dir\\Release\\Shell.obj",
+            "outputs": [
+                "ytdl_util.dir\\Release\\"
+            ],
+            "requires": []
+        }
+    ]
+}

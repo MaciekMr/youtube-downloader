@@ -1,0 +1,409 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9D1DCF0A-1728-324E-AE20-48209F992463}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>function_source</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">function_source.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">function_source</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">function_source.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">function_source</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">function_source.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">function_source</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">function_source.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">function_source</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8 /experimental:c11atomics</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4018;4061;4100;4200;4242;4244;4245;4267;4388;4389;4456;4457;4710;4711;4820;4996;5045</DisableSpecificWarnings>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>Debug\qjs-libc.lib;Debug\qjs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/Debug/function_source.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/Debug/function_source.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <StackReserveSize>8388608</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8 /experimental:c11atomics</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DisableSpecificWarnings>4018;4061;4100;4200;4242;4244;4245;4267;4388;4389;4456;4457;4710;4711;4820;4996;5045</DisableSpecificWarnings>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>Release\qjs-libc.lib;Release\qjs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/Release/function_source.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/Release/function_source.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <StackReserveSize>8388608</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8 /experimental:c11atomics</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DisableSpecificWarnings>4018;4061;4100;4200;4242;4244;4245;4267;4388;4389;4456;4457;4710;4711;4820;4996;5045</DisableSpecificWarnings>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>MinSizeRel\qjs-libc.lib;MinSizeRel\qjs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/MinSizeRel/function_source.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/MinSizeRel/function_source.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <StackReserveSize>8388608</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8 /experimental:c11atomics</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4018;4061;4100;4200;4242;4244;4245;4267;4388;4389;4456;4457;4710;4711;4820;4996;5045</DisableSpecificWarnings>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_GNU_SOURCE;WIN32_LEAN_AND_MEAN;_WIN32_WINNT=0x0601;QUICKJS_NG_BUILD;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>RelWithDebInfo\qjs-libc.lib;RelWithDebInfo\qjs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/RelWithDebInfo/function_source.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/RelWithDebInfo/function_source.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <StackReserveSize>8388608</StackReserveSize>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/Projects/youtube-downloader/build-gui/_deps/quickjs-src/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+E:\Tools\cmake\bin\cmake.exe -SE:/Projects/youtube-downloader -BE:/Projects/youtube-downloader/build-gui --check-stamp-file E:/Projects/youtube-downloader/build-gui/_deps/quickjs-build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Projects\youtube-downloader\build-gui\CMakeFiles\4.5.1\CMakeCCompiler.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCheckCompilerFlagCommonPatterns.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckCSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckIncludeFile.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindPackageMessage.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\FindThreads.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\GNUInstallDirs.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckCompilerFlag.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckFlagCommonConfig.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Linker\MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC-C.cmake;E:\Tools\cmake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-src\gen\function_source.c" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\ZERO_CHECK.vcxproj">
+      <Project>{FD711FA7-CD26-3660-848A-3114C2C166A3}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjs.vcxproj">
+      <Project>{E4D712F3-6A23-330A-A191-C9D7DC916B85}</Project>
+      <Name>qjs</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\Projects\youtube-downloader\build-gui\_deps\quickjs-build\qjs-libc.vcxproj">
+      <Project>{6C95C524-6C37-353D-AB96-F6925208787E}</Project>
+      <Name>qjs-libc</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
