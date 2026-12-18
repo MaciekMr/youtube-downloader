@@ -99,14 +99,14 @@ std::string StreamUrlResolver::n_parameter(const std::string& url) {
     return url::decode(url.substr(pos, length));
 }
 
-SolverRequest StreamUrlResolver::challenges_for(const AudioFormat& format) {
+SolverRequest StreamUrlResolver::challenges_for(const StreamFormat& format) {
     SolverRequest request;
     if (!format.signature.empty()) request.sig.push_back(signature_probe(format.signature.size()));
     if (const std::string n = n_parameter(format.url); !n.empty()) request.n.push_back(n);
     return request;
 }
 
-std::string StreamUrlResolver::apply(const AudioFormat& format, const SolverResult& solved) {
+std::string StreamUrlResolver::apply(const StreamFormat& format, const SolverResult& solved) {
     std::string url = format.url;
 
     // n: replace the parameter value in place
@@ -138,7 +138,7 @@ std::string StreamUrlResolver::apply(const AudioFormat& format, const SolverResu
     return url;
 }
 
-std::string StreamUrlResolver::resolve(const AudioFormat& format, const std::string& player_js,
+std::string StreamUrlResolver::resolve(const StreamFormat& format, const std::string& player_js,
                                        const ChallengeSolver& solver) {
     const SolverRequest request = challenges_for(format);
     if (request.empty()) return format.url;

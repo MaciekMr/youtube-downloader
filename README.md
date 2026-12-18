@@ -1,6 +1,6 @@
-# YouTube Audio Downloader (C++)
+# YouTube Audio/Video Downloader (C++)
 
-Aplikacja CLI pobierająca strumień audio przez publiczne API Invidious albo lokalnie przez `yt-dlp`. Tryb lokalny nie korzysta z żadnego serwera pośredniczącego.
+Aplikacja CLI pobierająca audio albo wideo przez publiczne API Invidious, własny tryb direct albo lokalnie przez `yt-dlp`.
 
 ## Wymagania
 
@@ -28,6 +28,21 @@ cmake --build build --config Release
 ```
 
 Obsługiwane formaty: `mp3`, `m4a`, `aac`, `opus`, `flac`, `wav`.
+
+Domyślnie pobierane jest audio. Opcja `--video` pobiera wideo i zapisuje je jako
+MP4 z kodekiem HEVC/H.265 (`hevc_nvenc`, a gdy NVENC jest niedostępny — programowo
+`libx265`) oraz audio AAC. Parametr `--resolution` przyjmuje `best`, `2160p`,
+`1440p`, `1080p`, `720p` lub `480p`; domyślnie wybierana jest najwyższa dostępna
+rozdzielczość. Dla wskazanego limitu wybierana jest najwyższa dostępna rozdzielczość
+nieprzekraczająca limitu; gdy brak takiej, używana jest najniższa dostępna.
+
+```powershell
+.\build\Release\youtube-downloader.exe --video --resolution 1080p --url "https://youtu.be/ID" --output downloads
+```
+
+W trybie `local` aplikacja używa yt-dlp do pobrania i złączenia strumieni przed
+konwersją. W trybach `direct` i `invidious` rozdzielczość jest wybierana z
+dostępnych formatów danego źródła.
 
 Domyślna instancja Invidious to `https://yewtu.be`. Można ją zmienić:
 

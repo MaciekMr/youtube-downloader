@@ -2,11 +2,13 @@
 
 #include "AudioConverter.hpp"
 #include "ChallengeSolver.hpp"
+#include "VideoConverter.hpp"
 #include "YoutubeClient.hpp"
 #include "YtDlTypes.hpp"
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -32,10 +34,15 @@ public:
     AudioFormat get_best_audio_format(const std::string& url) const;
 
     std::string download_audio(const std::string& url, const std::string& output_dir) const;
+    DownloadedVideo download_video(const std::string& url, const std::string& output_dir,
+                                   std::optional<int> max_height = std::nullopt) const;
     std::string convert_audio(const std::string& input_path,
                               const std::string& output_path,
                               const std::string& format,
                               const std::string& bitrate) const;
+    std::string convert_video(const std::string& video_path, const std::string& audio_path,
+                              const std::string& output_path,
+                              const std::string& audio_bitrate) const;
 
 private:
     // A place a player response can come from, tried in order.
@@ -57,10 +64,11 @@ private:
     std::vector<PlayerSource> player_sources(const WatchPage& page, const std::string& video_id) const;
 
     // `n` / signature challenges -> final stream URL.
-    std::string finalize_stream_url(const AudioFormat& format, const PlayerSource& source) const;
+    std::string finalize_stream_url(const StreamFormat& format, const PlayerSource& source) const;
 
     YoutubeClient client_;
     AudioConverter converter_;
+    VideoConverter video_converter_;
     ChallengeSolver solver_;
 };
 

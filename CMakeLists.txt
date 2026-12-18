@@ -102,6 +102,7 @@ add_library(yt_dlp STATIC
     src/yt-dlp/PlayerResponseParser.cpp
     src/yt-dlp/AudioFormatSelector.cpp
     src/yt-dlp/AudioConverter.cpp
+    src/yt-dlp/VideoConverter.cpp
     src/yt-dlp/UrlUtils.cpp
     src/yt-dlp/ChallengeSolver.cpp
     src/yt-dlp/PlayerJsLocator.cpp

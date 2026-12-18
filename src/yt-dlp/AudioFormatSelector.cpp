@@ -4,10 +4,12 @@
 #include "UrlUtils.hpp"
 #include "util/Log.hpp"
 
+#include <algorithm>
 #include <initializer_list>
 #include <optional>
 #include <regex>
 #include <stdexcept>
+#include <vector>
 
 namespace ytdl {
 
@@ -91,6 +93,46 @@ std::optional<AudioFormat> parse_audio_format(const json& fmt, SkipCounts& skipp
     return candidate;
 }
 
+bool format_has_audio(const std::string& mime) {
+    return mime.find("mp4a") != std::string::npos
+        || mime.find("opus") != std::string::npos
+        || mime.find("vorbis") != std::string::npos
+        || mime.find("aac") != std::string::npos;
+}
+
+std::optional<VideoFormat> parse_video_format(const json& fmt, SkipCounts& skipped) {
+    const StreamSource source = resolve_stream_source(fmt);
+    if (source.url.empty()) {
+        ++skipped.no_url;
+        return std::nullopt;
+    }
+
+    const std::string mime = json_util::get_string(fmt, "mimeType");
+    if (mime.find("video/") == std::string::npos) {
+        ++skipped.not_audio;
+        return std::nullopt;
+    }
+
+    VideoFormat candidate;
+    candidate.url = source.url;
+    candidate.signature = source.signature;
+    candidate.signatureParam = source.signature_param;
+    candidate.mimeType = mime;
+    candidate.bitrate = read_bitrate(fmt, mime).value_or(0);
+    candidate.itag = read_itag(fmt);
+    candidate.ext = mime.find("webm") != std::string::npos ? "webm" : "mp4";
+    candidate.width = json_util::get_int(fmt, "width").value_or(0);
+    candidate.height = json_util::get_int(fmt, "height").value_or(0);
+    candidate.has_audio = format_has_audio(mime);
+    return candidate;
+}
+
+bool better_video(const VideoFormat& candidate, const VideoFormat& current) {
+    if (candidate.height != current.height) return candidate.height > current.height;
+    if (candidate.width != current.width) return candidate.width > current.width;
+    return candidate.bitrate > current.bitrate;
+}
+
 } // namespace
 
 AudioFormat AudioFormatSelector::select_best(const std::string& player_json) {
@@ -135,6 +177,57 @@ AudioFormat AudioFormatSelector::select_best(const std::string& player_json) {
         throw std::runtime_error("Nie znaleziono formatu audio");
     }
     return best;
+}
+
+VideoFormat AudioFormatSelector::select_best_video(const std::string& player_json,
+                                                    std::optional<int> max_height) {
+    json player_data;
+    try {
+        player_data = json::parse(player_json);
+    } catch (const json::exception& e) {
+        throw std::runtime_error(std::string("Błąd parsowania JSON: ") + e.what());
+    }
+
+    const auto streaming_it = player_data.find("streamingData");
+    if (streaming_it == player_data.end() || !streaming_it->is_object()) {
+        throw std::runtime_error("Brak streamingData w ytInitialPlayerResponse");
+    }
+
+    std::vector<VideoFormat> candidates;
+    SkipCounts skipped;
+    for (const char* list_name : {"adaptiveFormats", "formats"}) {
+        const auto list_it = streaming_it->find(list_name);
+        if (list_it == streaming_it->end() || !list_it->is_array()) continue;
+        for (const json& fmt : *list_it) {
+            try {
+                if (auto candidate = parse_video_format(fmt, skipped)) {
+                    candidates.push_back(std::move(*candidate));
+                }
+            } catch (const std::exception& e) {
+                debug_log(std::string("skipping video format: ") + e.what());
+            }
+        }
+    }
+    if (candidates.empty()) throw std::runtime_error("Nie znaleziono formatu wideo");
+
+    bool has_candidate_under_limit = !max_height.has_value();
+    if (max_height) {
+        has_candidate_under_limit = std::any_of(candidates.begin(), candidates.end(),
+            [max_height](const VideoFormat& format) { return format.height <= *max_height; });
+    }
+
+    const VideoFormat* best = nullptr;
+    for (const VideoFormat& candidate : candidates) {
+        if (max_height && has_candidate_under_limit && candidate.height > *max_height) continue;
+        const bool better_fallback = best && max_height && !has_candidate_under_limit
+            && (candidate.height < best->height
+                || (candidate.height == best->height && better_video(candidate, *best)));
+        if (!best || better_fallback
+            || ((!max_height || has_candidate_under_limit) && better_video(candidate, *best))) {
+            best = &candidate;
+        }
+    }
+    return *best;
 }
 
 } // namespace ytdl

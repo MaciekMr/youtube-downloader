@@ -6,8 +6,13 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
+#include <charconv>
 #include <filesystem>
+#include <optional>
 #include <stdexcept>
+#include <string_view>
+#include <vector>
 
 using json = nlohmann::json;
 
@@ -20,6 +25,21 @@ struct UrlParts {
     std::string port;
     std::string target;
 };
+
+std::string cookies_arguments(const Cookies& cookies) {
+    std::string arguments;
+    if (!cookies.file.empty()) {
+        arguments += " --cookies " + util::shell_quote(cookies.file);
+    }
+    if (!cookies.browser.empty()) {
+        arguments += " --cookies-from-browser " + util::shell_quote(cookies.browser);
+    }
+    return arguments;
+}
+
+// EJS challenge-solver scripts downloaded from GitHub (needed for n-challenge,
+// signature deciphering, etc.). See: https://github.com/yt-dlp/yt-dlp/wiki/EJS
+constexpr const char* kRemoteComponentsFlag = " --remote-components ejs:github";
 
 UrlParts parse_url(const std::string& url) {
     const std::string marker = "://";
@@ -51,6 +71,49 @@ std::string strip_suffix(std::string value) {
         value.pop_back();
     }
     return value;
+}
+
+std::string string_field(const json& value, const char* key) {
+    const auto it = value.find(key);
+    return it != value.end() && it->is_string() ? it->get<std::string>() : std::string();
+}
+
+int int_field(const json& value, const char* key) {
+    const auto it = value.find(key);
+    if (it == value.end()) return 0;
+    if (it->is_number_integer()) return it->get<int>();
+    if (it->is_string()) {
+        const std::string text = it->get<std::string>();
+        int result = 0;
+        const auto parsed = std::from_chars(text.data(), text.data() + text.size(), result);
+        if (parsed.ec == std::errc{} && parsed.ptr != text.data()) return result;
+    }
+    return 0;
+}
+
+int format_height(const json& format) {
+    if (const int height = int_field(format, "height"); height > 0) return height;
+    const std::string resolution = string_field(format, "resolution");
+    const auto separator = resolution.find('x');
+    if (separator != std::string::npos) {
+        const std::string_view height_text(resolution.data() + separator + 1,
+                                           resolution.size() - separator - 1);
+        int height = 0;
+        const auto parsed = std::from_chars(height_text.data(),
+                                            height_text.data() + height_text.size(), height);
+        if (parsed.ec == std::errc{} && parsed.ptr != height_text.data()) return height;
+    }
+    const std::string quality = string_field(format, "qualityLabel");
+    int height = 0;
+    const auto parsed = std::from_chars(quality.data(), quality.data() + quality.size(), height);
+    return parsed.ec == std::errc{} && parsed.ptr != quality.data() ? height : 0;
+}
+
+bool format_has_audio(const std::string& type) {
+    return type.find("mp4a") != std::string::npos
+        || type.find("opus") != std::string::npos
+        || type.find("vorbis") != std::string::npos
+        || type.find("aac") != std::string::npos;
 }
 
 } // namespace
@@ -124,12 +187,80 @@ Track Downloader::fetch_track(const std::string& youtube_url) const {
     return track;
 }
 
+VideoTrack Downloader::fetch_video_track(const std::string& youtube_url, int max_height) const {
+    const std::string id = extract_video_id(youtube_url);
+    const UrlParts instance = parse_url(instance_);
+    const std::string body = http_get(instance.host, instance.port, "/api/v1/videos/" + id);
+    const json data = json::parse(body);
+
+    VideoTrack track;
+    track.title = data.value("title", id);
+    track.author = data.value("author", "Unknown");
+
+    struct VideoCandidate {
+        std::string url;
+        std::string type;
+        int height;
+        long bitrate;
+        bool has_audio;
+    };
+    std::vector<VideoCandidate> videos;
+    long best_audio_bitrate = -1;
+
+    for (const char* key : {"adaptiveFormats", "formatStreams"}) {
+        const auto it = data.find(key);
+        if (it == data.end() || !it->is_array()) continue;
+        for (const json& format : *it) {
+            const std::string type = string_field(format, "type");
+            const std::string url = string_field(format, "url");
+            if (url.empty()) continue;
+
+            const long bitrate = int_field(format, "bitrate");
+            if (type.rfind("audio/", 0) == 0) {
+                if (bitrate > best_audio_bitrate) {
+                    best_audio_bitrate = bitrate;
+                    track.audio_url = url;
+                }
+            } else if (type.rfind("video/", 0) == 0) {
+                videos.push_back({url, type, format_height(format), bitrate, format_has_audio(type)});
+            }
+        }
+    }
+
+    if (videos.empty()) throw std::runtime_error("Serwer nie zwrocil strumienia wideo");
+    const bool has_video_under_limit = max_height <= 0
+        || std::any_of(videos.begin(), videos.end(),
+            [max_height](const VideoCandidate& video) { return video.height <= max_height; });
+    const VideoCandidate* best_video = nullptr;
+    for (const VideoCandidate& candidate : videos) {
+        if (max_height > 0 && has_video_under_limit && candidate.height > max_height) continue;
+        if (!best_video) {
+            best_video = &candidate;
+            continue;
+        }
+        const bool better = has_video_under_limit
+            ? candidate.height > best_video->height
+                || (candidate.height == best_video->height && candidate.bitrate > best_video->bitrate)
+            : candidate.height < best_video->height
+                || (candidate.height == best_video->height && candidate.bitrate > best_video->bitrate);
+        if (better) best_video = &candidate;
+    }
+
+    track.video_url = best_video->url;
+    track.video_has_audio = best_video->has_audio;
+    if (track.audio_url.empty() && !track.video_has_audio) {
+        throw std::runtime_error("Serwer nie zwrocil strumienia audio do wideo");
+    }
+    return track;
+}
+
 int Downloader::download_local(const std::string& youtube_url,
                                const std::string& output_directory,
                                const std::string& format,
                                const std::string& bitrate,
                                const std::string& yt_dlp_path,
                                const std::string& ffmpeg_path,
+                               const Cookies& cookies,
                                std::string& final_path) const {
     const std::filesystem::path output_path = util::path_from_utf8(output_directory);
     std::filesystem::create_directories(output_path);
@@ -145,6 +276,8 @@ int Downloader::download_local(const std::string& youtube_url,
     if (!ffmpeg_path.empty()) {
         command += " --ffmpeg-location " + util::shell_quote(ffmpeg_path);
     }
+    command += cookies_arguments(cookies);
+    command += kRemoteComponentsFlag;
 
     const std::filesystem::path output_template =
         output_path / util::path_from_utf8("%(title)s.%(ext)s");
@@ -152,6 +285,45 @@ int Downloader::download_local(const std::string& youtube_url,
         + " " + util::shell_quote(youtube_url);
 
     return util::run_command(command);
+}
+
+int Downloader::download_local_video(const std::string& youtube_url,
+                                     const std::string& output_directory,
+                                     int max_height,
+                                     const std::string& yt_dlp_path,
+                                     const std::string& ffmpeg_path,
+                                     const Cookies& cookies,
+                                     std::string& source_path) const {
+    const std::filesystem::path output_dir = util::path_from_utf8(output_directory);
+    std::filesystem::create_directories(output_dir);
+    const std::string id = extract_video_id(youtube_url);
+    const std::filesystem::path source =
+        output_dir / util::path_from_utf8(id + ".source.%(ext)s");
+    source_path = util::path_to_utf8(output_dir / util::path_from_utf8(id + ".source.mkv"));
+
+    std::string format = "bestvideo+bestaudio/best";
+    if (max_height > 0) {
+        const std::string height = std::to_string(max_height);
+        format = "bestvideo[height<=" + height + "]+bestaudio/best[height<=" + height
+            + "]/worstvideo+bestaudio/worst";
+    }
+
+    std::string command = util::shell_quote(yt_dlp_path)
+        + " --no-playlist --force-overwrites --format " + util::shell_quote(format)
+        + " --remux-video mkv";
+    if (!ffmpeg_path.empty()) {
+        command += " --ffmpeg-location " + util::shell_quote(ffmpeg_path);
+    }
+    command += cookies_arguments(cookies);
+    command += kRemoteComponentsFlag;
+    command += " --output " + util::shell_quote(util::path_to_utf8(source))
+        + " " + util::shell_quote(youtube_url);
+
+    const int status = util::run_command(command);
+    if (status == 0 && !std::filesystem::exists(util::path_from_utf8(source_path))) {
+        throw std::runtime_error("yt-dlp zakonczyl prace bez pliku zrodlowego MKV");
+    }
+    return status;
 }
 
 int Downloader::convert_audio(const Track& track,

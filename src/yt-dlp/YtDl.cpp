@@ -9,6 +9,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <stdexcept>
 
 namespace ytdl {
@@ -19,9 +20,17 @@ namespace {
 
 constexpr const char* kPlayerResponseMarker = "ytInitialPlayerResponse";
 
+void save_stream(const std::filesystem::path& path, const std::string& body) {
+    std::ofstream file(path, std::ios::binary);
+    if (!file) throw std::runtime_error("Nie mozna utworzyc pliku: " + util::path_to_utf8(path));
+    file.write(body.data(), static_cast<std::streamsize>(body.size()));
+    if (!file) throw std::runtime_error("Blad zapisu pliku: " + util::path_to_utf8(path));
+}
+
 } // namespace
 
-YtDl::YtDl(std::string ffmpeg_path) : converter_(std::move(ffmpeg_path)) {}
+YtDl::YtDl(std::string ffmpeg_path)
+    : converter_(ffmpeg_path), video_converter_(std::move(ffmpeg_path)) {}
 
 YtDl::WatchPage YtDl::load_watch_page(const std::string& url) const {
     WatchPage page;
@@ -91,7 +100,7 @@ std::vector<YtDl::PlayerSource> YtDl::player_sources(const WatchPage& page, cons
     return sources;
 }
 
-std::string YtDl::finalize_stream_url(const AudioFormat& format, const PlayerSource& source) const {
+std::string YtDl::finalize_stream_url(const StreamFormat& format, const PlayerSource& source) const {
     const SolverRequest request = StreamUrlResolver::challenges_for(format);
     if (request.empty()) return format.url;
 
@@ -169,11 +178,70 @@ std::string YtDl::download_audio(const std::string& url, const std::string& outp
     return output_path;
 }
 
+DownloadedVideo YtDl::download_video(const std::string& url, const std::string& output_dir,
+                                     std::optional<int> max_height) const {
+    const WatchPage page = load_watch_page(url);
+    const VideoInfo info = PlayerResponseParser::parse_video_info(page.player_json);
+    const std::filesystem::path output_directory = util::path_from_utf8(output_dir);
+    std::filesystem::create_directories(output_directory);
+
+    std::string last_error = "brak zrodel";
+    for (const PlayerSource& source : player_sources(page, info.id)) {
+        std::filesystem::path video_path;
+        std::filesystem::path audio_path;
+        try {
+            const std::string player_json = source.load_json();
+            const VideoFormat video = AudioFormatSelector::select_best_video(player_json, max_height);
+            std::optional<AudioFormat> audio;
+            try {
+                audio = AudioFormatSelector::select_best(player_json);
+            } catch (const std::exception&) {
+                if (!video.has_audio) throw;
+            }
+
+            video_path = output_directory / util::path_from_utf8(
+                util::sanitize_filename(info.title) + ".source-video." + video.ext);
+            const std::string video_url = finalize_stream_url(video, source);
+            debug_log(source.label + ": video itag " + video.itag + ", " + video.mimeType
+                      + ", " + std::to_string(video.height) + "p");
+            debug_log("pobieram strumien wideo...");
+            const http::Response video_response = client_.download_stream(video_url, source.user_agent);
+            save_stream(video_path, video_response.body);
+
+            if (audio) {
+                audio_path = output_directory / util::path_from_utf8(
+                    util::sanitize_filename(info.title) + ".source-audio." + audio->ext);
+                const std::string audio_url = finalize_stream_url(*audio, source);
+                debug_log(source.label + ": audio itag " + audio->itag + ", " + audio->mimeType);
+                debug_log("pobieram strumien audio...");
+                const http::Response audio_response = client_.download_stream(audio_url, source.user_agent);
+                save_stream(audio_path, audio_response.body);
+            }
+
+            return {info.title, util::path_to_utf8(video_path),
+                    audio_path.empty() ? std::string() : util::path_to_utf8(audio_path)};
+        } catch (const std::exception& e) {
+            last_error = e.what();
+            debug_log(source.label + ": " + last_error);
+            std::error_code remove_error;
+            if (!video_path.empty()) std::filesystem::remove(video_path, remove_error);
+            if (!audio_path.empty()) std::filesystem::remove(audio_path, remove_error);
+        }
+    }
+    throw std::runtime_error("Pobieranie wideo nieudane (" + last_error + ")");
+}
+
 std::string YtDl::convert_audio(const std::string& input_path,
                                 const std::string& output_path,
                                 const std::string& format,
                                 const std::string& bitrate) const {
     return converter_.convert(input_path, output_path, format, bitrate);
+}
+
+std::string YtDl::convert_video(const std::string& video_path, const std::string& audio_path,
+                                const std::string& output_path,
+                                const std::string& audio_bitrate) const {
+    return video_converter_.convert(video_path, audio_path, output_path, false, audio_bitrate);
 }
 
 } // namespace ytdl

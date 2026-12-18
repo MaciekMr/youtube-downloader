@@ -112,6 +112,25 @@ void test_format_selection() {
             R"({"streamingData":{"adaptiveFormats":[{"itag":1,"mimeType":"audio/webm","bitrate":1}]}})");
     }));
     CHECK(throws([] { ytdl::AudioFormatSelector::select_best("{}"); }));
+
+    const std::string video_player = R"({"streamingData":{"adaptiveFormats":[
+        {"itag":249,"mimeType":"audio/webm; codecs=\"opus\"","bitrate":50000,"url":"https://a.example/audio"},
+        {"itag":230,"mimeType":"video/webm; codecs=\"vp9\"","bitrate":800000,"width":640,"height":360,"url":"https://a.example/360"},
+        {"itag":232,"mimeType":"video/webm; codecs=\"vp9\"","bitrate":2200000,"width":1280,"height":720,"url":"https://a.example/720"},
+        {"itag":401,"mimeType":"video/mp4; codecs=\"av01.0.12M.08\"","bitrate":4500000,"width":1920,"height":1080,"url":"https://a.example/1080"}
+    ]}})";
+    const auto best_video = ytdl::AudioFormatSelector::select_best_video(video_player);
+    CHECK(best_video.itag == "401");
+    CHECK(best_video.height == 1080);
+    CHECK(!best_video.has_audio);
+    CHECK(ytdl::AudioFormatSelector::select_best_video(video_player, 720).height == 720);
+    CHECK(ytdl::AudioFormatSelector::select_best_video(video_player, 480).height == 360);
+    CHECK(ytdl::AudioFormatSelector::select_best_video(video_player, 240).height == 360);
+    const auto muxed_video = ytdl::AudioFormatSelector::select_best_video(
+        R"({"streamingData":{"formats":[{"itag":18,"mimeType":"video/mp4; codecs=\"avc1.42001E, mp4a.40.2\"","bitrate":500000,"width":640,"height":360,"url":"https://a.example/muxed"}]}})");
+    CHECK(muxed_video.has_audio);
+    CHECK(throws([] { ytdl::AudioFormatSelector::select_best_video(
+        R"({"streamingData":{"adaptiveFormats":[{"mimeType":"audio/webm","url":"https://a.example/audio"}]}})"); }));
 }
 
 void test_player_js_locator() {

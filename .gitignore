@@ -4,6 +4,7 @@ cmake-build-*/
 out/
 downloads/
 .research/
+cookies.txt
 .vscode/
 *.exe
 *.obj
